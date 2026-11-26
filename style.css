@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap');
 
 :root {
   --bg: #f8f8f5;
@@ -1455,5 +1455,78 @@ button {
 
   .about-text h3 {
     font-size: 34px;
+  }
+}
+
+/* ==========================
+   Typography adjustment
+   ========================== */
+:root {
+  --body-font: 'Noto Sans JP', sans-serif;
+  --heading-font: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif;
+}
+
+body {
+  font-family: var(--body-font);
+}
+
+/* 日本語のメイン見出しには、Bungeeと相性のよい丸みのある書体を使用 */
+.intro h1,
+.about-text h3 {
+  font-family: var(--heading-font);
+}
+
+/* 見出し・作品名・説明文は本文フォントに統一 */
+.section-heading h2,
+.game-details h3,
+.web-details h3,
+.design-card h3,
+.contact-section h2,
+.project-modal h2,
+.project-modal > p {
+  font-family: var(--body-font);
+}
+
+/* ==========================
+   English typography accents
+   ========================== */
+
+/* 英語の見出し・作品名に、ゲームらしい存在感のあるBungeeを使用 */
+.section-heading h2 {
+  font-family: 'Bungee', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+
+.game-details h3,
+.web-details h3 {
+  display: inline-block;
+  font-family: 'Bungee', sans-serif;
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+/* 日本語の作品カード見出しは読みやすさ優先 */
+.design-card h3 {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* ロゴと最後のメッセージにも英字書体を統一 */
+.logo,
+.contact-section h2 {
+  font-family: 'Bungee', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+@media (max-width: 760px) {
+  .game-details h3,
+  .web-details h3 {
+    font-size: clamp(23px, 6.5vw, 32px);
   }
 }
