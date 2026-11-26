@@ -9,7 +9,7 @@
   --blue: #3558ee;
   --line: #dedfd9;
   --mono: 'DM Mono', monospace;
-  --sans: 'DM Sans', 'Noto Sans JP', sans-serif;
+  --isego: '異世ゴ',sans-serif;
 }
 
 * {
@@ -25,7 +25,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--isego);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1335,5 +1335,125 @@ button {
 
   .project-modal {
     padding: 30px 20px;
+  }
+}
+
+
+/* プロフィール */
+.about-section {
+  position: relative;
+  overflow: hidden;
+  background: #f0f4ff;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 55px;
+  align-items: center;
+  margin-top: 45px;
+}
+
+.profile-photo {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 14px;
+  background: #fff;
+  border: 2px solid #26283b;
+  border-radius: 18px;
+  box-shadow: 12px 12px 0 #b7c2ff;
+  transform: rotate(-2deg);
+}
+
+.profile-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.profile-sticker {
+  position: absolute;
+  right: 0px;
+  bottom: 25px;
+  padding: 20px 15px;
+  background: #ffe36e;
+  border: 2px solid #26283b;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: bold;
+  transform: rotate(10deg);
+}
+
+.about-text h3 {
+  margin: 18px 0;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.45;
+  letter-spacing: -1px;
+}
+
+.about-text h3 span {
+  color: #6253d8;
+}
+
+.profile-school {
+  font-weight: bold;
+  color: #6253d8;
+}
+
+.about-text p {
+  line-height: 2;
+}
+
+.about-text h4 {
+  margin: 30px 0 14px;
+  font-family: monospace;
+  letter-spacing: 1px;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-list span {
+  padding: 10px 14px;
+  background: white;
+  border: 1px solid #26283b;
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 #d0c9ff;
+  font-size: 13px;
+  font-weight: bold;
+  transition: transform 0.2s;
+}
+
+.skill-list span:hover {
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+.skill-note {
+  margin-top: 20px;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #6253d8;
+}
+
+@media (max-width: 700px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .profile-photo {
+    width: 80%;
+  }
+
+  .about-text h3 {
+    font-size: 34px;
   }
 }
