@@ -290,6 +290,89 @@
     }
     .github-project-link:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #b7c2ff; }
     .github-project-link .github-mark { font-size: 19px; line-height: 1; }
+
+
+/* ===== Paint Invitation ===== */
+
+.paint-invite {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 45px auto;
+  padding: 20px;
+}
+
+.paint-invite-button {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 15px 25px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  transition: transform 0.25s ease;
+}
+
+.paint-invite-button:hover {
+  transform: scale(1.04);
+}
+
+.paint-invite-button img {
+  display: block;
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+  animation: ghost-float 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 6px 5px rgba(0,0,0,0.12));
+}
+
+.paint-invite-message {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 25px;
+  border: 3px solid #29264a;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 5px 5px 0 #29264a;
+}
+
+.paint-invite-message strong {
+  font-family: "Bungee", sans-serif;
+  font-size: 27px;
+  color: #ff6699;
+}
+
+.paint-invite-message span {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+@keyframes ghost-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 520px) {
+  .paint-invite-button {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .paint-invite-button img {
+    width: 105px;
+  }
+
+  .paint-invite-message {
+    padding: 14px;
+  }
+
+  .paint-invite-message strong {
+    font-size: 19px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -338,6 +421,15 @@
       </div>
     </section>
 
+        <section class="paint-invite">
+      <button type="button" class="paint-invite-button" id="paint-start">
+        <img src="images/colorinpallet-ghost.png" alt="ColorinPalletの案内キャラクター">
+        <span class="paint-invite-message">
+          <strong>CLICK HERE!</strong>
+          <span>このページをカラフルにしてみよう！</span>
+        </span>
+      </button>
+    </section>
     <section class="detail-section">
       <div class="detail-section-heading">
         <div><span class="eyebrow">01 / OVERVIEW</span><h2>About the Game<span class="blue-dot">.</span></h2></div>
@@ -470,5 +562,7 @@
     <p>© 2026 CREATIVE PORTFOLIO</p>
     <a href="index.html#home">BACK TO TOP ↑</a>
   </footer>
+
+  <script src="paint.js"></script>
 </body>
 </html>
