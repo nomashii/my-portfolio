@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COLLAGE | DREAM REMNANTS</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #f4efff;
+      font-family: "Yu Gothic", "Meiryo", sans-serif;
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(174, 145, 220, 0.35), transparent 45%),
+        radial-gradient(ellipse at 85% 65%, rgba(111, 126, 190, 0.3), transparent 45%),
+        linear-gradient(145deg, #17152e, #292344 55%, #242b49);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 7%;
+      font-size: 12px;
+      letter-spacing: 3px;
+    }
+
+    .back-link {
+      opacity: 0.8;
+      transition: opacity 0.3s;
+    }
+
+    .back-link:hover {
+      opacity: 1;
+    }
+
+    main {
+      width: min(1000px, 88%);
+      margin: 55px auto 100px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 5px;
+      color: #c9b9ed;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(42px, 8vw, 76px);
+      font-weight: normal;
+      letter-spacing: 5px;
+      margin: 18px 0 10px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: #c5bddb;
+    }
+
+    .artwork {
+      width: 100%;
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+    }
+
+    .artwork img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 3px;
+    }
+
+    .caption {
+      text-align: center;
+      margin-top: 16px;
+      color: #c9c0dc;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .about {
+      max-width: 680px;
+      margin: 90px auto 0;
+      text-align: center;
+    }
+
+    .section-label {
+      color: #c5aeea;
+      font-size: 11px;
+      letter-spacing: 4px;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: normal;
+      margin: 15px 0 25px;
+    }
+
+    .description {
+      font-size: 14px;
+      line-height: 2.2;
+      color: #e0dbea;
+      text-align: left;
+    }
+
+    .production {
+      margin: 75px auto 0;
+      max-width: 750px;
+    }
+
+    .production-title {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .info-card {
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 8px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 12px;
+      color: #c5aeea;
+      font-size: 10px;
+      letter-spacing: 3px;
+      font-weight: normal;
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 45px 20px;
+      color: #aaa1c3;
+      font-family: Georgia, serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 22px 6%;
+      }
+
+      main {
+        margin-top: 35px;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .description {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="scrap-yard.html" class="back-link">← BACK TO DREAM REMNANTS</a>
+    <span>DREAM REMNANTS</span>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <p class="eyebrow">FRAGMENT 03</p>
+      <h1>COLLAGE</h1>
+      <p class="subtitle">REALITY AND IMAGINATION</p>
+    </section>
+
+    <section>
+      <div class="artwork">
+        <img
+          src="images/gakubutidezain.png"
+          alt="写真やキャラクターなどを組み合わせたコラージュ作品"
+        >
+      </div>
+      <p class="caption">A WORLD MADE FROM DIFFERENT FRAGMENTS</p>
+    </section>
+
+    <section class="about">
+      <p class="section-label">ABOUT THE WORK</p>
+      <h2>現実と空想の交差</h2>
+
+      <p class="description">
+        写真をベースに、キャラクターや動物、ゲームを連想させる素材、
+        文字などを組み合わせて制作したコラージュ作品です。<br>
+        <br>
+        異なるイメージや質感を重ね合わせ、
+        現実の風景の中に非現実的な要素が入り込んだ、
+        不思議な世界を表現しました。
+      </p>
+    </section>
+
+    <section class="production">
+      <div class="production-title">
+        <p class="section-label">PRODUCTION</p>
+        <h2>制作情報</h2>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>TOOLS</h3>
+          <p>Adobe Photoshop<br>Adobe Illustrator<br>MediBang Paint</p>
+        </div>
+
+        <div class="info-card">
+          <h3>CATEGORY</h3>
+          <p>Collage / Visual Design</p>
+        </div>
+
+        <div class="info-card">
+          <h3>MY ROLE</h3>
+          <p>Image Composition<br>Visual Design</p>
+        </div>
+
+        <div class="info-card">
+          <h3>TYPE</h3>
+          <p>Class Assignment</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    DREAM REMNANTS
+  </footer>
+
+</body>
+</html>

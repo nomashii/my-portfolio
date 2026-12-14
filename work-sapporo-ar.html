@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AR TREASURE HUNT | 夢の跡地</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #171523;
+  color: #f3eff8;
+  font-family: "Noto Sans JP", sans-serif;
+  line-height: 1.8;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(100% - 40px, 960px);
+  margin: 0 auto;
+}
+
+header {
+  padding: 28px 0;
+  border-bottom: 1px solid #ffffff22;
+}
+
+header a {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: #c9bddb;
+}
+
+.hero {
+  padding: 65px 0 55px;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  max-height: 620px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #211e2d;
+}
+
+.eyebrow {
+  margin: 32px 0 8px;
+  color: #bba8d9;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 46px);
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+
+.subtitle {
+  color: #bdb4ca;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+
+section {
+  padding: 55px 0;
+  border-top: 1px solid #ffffff22;
+}
+
+.section-label {
+  margin-bottom: 22px;
+  color: #bba8d9;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}
+
+h2 {
+  margin: 0 0 22px;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.description {
+  max-width: 720px;
+  color: #d5cedf;
+  font-size: 14px;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.flow-item {
+  padding: 20px;
+  background: #ffffff0b;
+  border: 1px solid #ffffff18;
+  border-radius: 8px;
+}
+
+.flow-number {
+  color: #bba8d9;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.flow-item h3 {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.flow-item p {
+  margin: 0;
+  color: #c9c1d3;
+  font-size: 12px;
+}
+
+.visual-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.visual-grid img {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+}
+
+.visual-caption {
+  margin-top: 9px;
+  color: #c9c1d3;
+  font-size: 12px;
+}
+
+.sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.sheet-grid img {
+  display: block;
+  width: 100%;
+  border-radius: 5px;
+}
+
+.sheet-grid p {
+  color: #c9c1d3;
+  font-size: 11px;
+  text-align: center;
+}
+
+.production {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.production-item {
+  padding: 16px 0;
+  border-bottom: 1px solid #ffffff22;
+}
+
+.production-item span {
+  display: block;
+  margin-bottom: 5px;
+  color: #bba8d9;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+}
+
+.production-item p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.note {
+  margin-top: 25px;
+  color: #9d95aa;
+  font-size: 11px;
+}
+
+footer {
+  padding: 35px 0;
+  border-top: 1px solid #ffffff22;
+  color: #aaa1b6;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  .flow {
+    grid-template-columns: 1fr;
+  }
+
+  .visual-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sheet-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .production {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 35px;
+  }
+}
+
+.music-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+  align-items: start;
+}
+
+.music-grid img {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <a href="scrap-yard.html">← BACK TO EXHIBITION</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="hero">
+    <img src="images/sapporo-ar/main-visual.png"
+         alt="AR宝探しゲーム メインビジュアル">
+
+    <p class="eyebrow">AR GAME / WORKSHOP</p>
+    <h1>AR TREASURE HUNT</h1>
+    <p class="subtitle">SAPPORO OLYMPIC MUSEUM</p>
+  </div>
+
+  <section>
+    <p class="section-label">01 / ABOUT</p>
+    <h2>作品について</h2>
+    <p class="description">
+      札幌オリンピックミュージアムに関連した、
+      AR技術を活用した宝探しゲームです。<br>
+      専用の案内用紙にスマートフォンをかざすと、
+      紙面上にさまざまなオブジェクトが出現します。
+      全4ステージで提示された宝物を探し出し、
+      クリア報酬として得られるキーワードを集めることで、
+      最後に隠された真の宝物を目指します。
+    </p>
+  </section>
+
+  <section>
+    <p class="section-label">02 / GAME FLOW</p>
+    <h2>ゲームの流れ</h2>
+    <p class="description">
+      4つの探索ステージと、キーワードを使った最後の謎解きで構成されています。
+    </p>
+
+    <div class="flow">
+      <div class="flow-item">
+        <span class="flow-number">STEP 01</span>
+        <h3>ARを起動</h3>
+        <p>QRコードを読み取り、案内用紙にスマートフォンをかざしてARを表示。</p>
+      </div>
+
+      <div class="flow-item">
+        <span class="flow-number">STEP 02</span>
+        <h3>宝物を探す</h3>
+        <p>4つの異なるお題に挑戦。指定されたオブジェクトを見つけてタップする。</p>
+      </div>
+
+      <div class="flow-item">
+        <span class="flow-number">STEP 03</span>
+        <h3>最後の謎を解く</h3>
+        <p>集めた4つのキーワードを組み合わせ、最後の宝物のありかを推理する。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">03 / IN-GAME VISUALS</p>
+    <h2>ゲーム内ビジュアル</h2>
+    <p class="description">
+      探索中に表示されるキーワードや、最後の謎解き、
+      クリア後のメッセージなどの画面を制作しました。
+    </p>
+
+    <div class="visual-grid">
+      <div>
+        <img src="images/sapporo-ar/keyword.png" alt="キーワード獲得画面">
+        <p class="visual-caption">KEYWORD / キーワード獲得</p>
+      </div>
+
+      <div>
+        <img src="images/sapporo-ar/final-mission.png" alt="最終ミッション画面">
+        <p class="visual-caption">FINAL MISSION / 最後の謎</p>
+      </div>
+
+      <div>
+        <img src="images/sapporo-ar/ending.png" alt="エンディング画面">
+        <p class="visual-caption">ENDING / クリア後のメッセージ</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">04 / DESIGN WORKS</p>
+    <h2>案内用紙・ビジュアル制作</h2>
+    <p class="description">
+      各ステージの案内用紙や、ゲームの遊び方を伝えるビジュアルを制作しました。
+    </p>
+
+    <div class="sheet-grid">
+      <div>
+        <img src="images/sapporo-ar/stage-01.png" alt="案内用紙1枚目">
+        <p>STAGE 01</p>
+      </div>
+      <div>
+        <img src="images/sapporo-ar/stage-02.png" alt="案内用紙2枚目">
+        <p>STAGE 02</p>
+      </div>
+      <div>
+        <img src="images/sapporo-ar/stage-03.png" alt="案内用紙3枚目">
+        <p>STAGE 03</p>
+      </div>
+      <div>
+        <img src="images/sapporo-ar/stage-04.png" alt="案内用紙4枚目">
+        <p>STAGE 04</p>
+      </div>
+      <div>
+        <img src="images/sapporo-ar/stage-05.png" alt="案内用紙5枚目">
+        <p>FINAL</p>
+      </div>
+    </div>
+  </section>
+
+
+<section>
+  <p class="section-label">05 / OTHER AR CONTENTS</p>
+  <h2>Music Play Game</h2>
+
+  <p class="description">
+    宝探しゲームで使用した8種類のオブジェクトを活用した、
+    AR音楽演奏ゲームです。<br>
+    専用のはがきにスマートフォンをかざすと、
+    AR空間に8つのオブジェクトが出現します。
+    メトロノームのリズムに合わせてオブジェクトをタップすると、
+    それぞれ異なる音階が鳴り、演奏を楽しむことができます。<br>
+    ワークショップ終了後も自宅で遊べるよう、
+    持ち帰り可能なはがきと説明書を制作しました。
+  </p>
+
+  <div class="music-grid">
+    <div>
+      <img src="images/sapporo-ar/music-postcard.png"
+           alt="音楽演奏ゲームのはがき">
+      <p class="visual-caption">POSTCARD / はがき</p>
+    </div>
+
+    <div>
+      <img src="images/sapporo-ar/music-instructions.png"
+           alt="音楽演奏ゲームの説明書">
+      <p class="visual-caption">INSTRUCTIONS / 説明書</p>
+    </div>
+  </div>
+</section>
+
+
+  <section>
+    <p class="section-label">05 / PRODUCTION</p>
+    <h2>制作情報</h2>
+
+    <div class="production">
+      <div class="production-item">
+        <span>TOOLS</span>
+        <p>Adobe Aero / Adobe Illustrator / Adobe Photoshop</p>
+      </div>
+
+      <div class="production-item">
+        <span>CATEGORY</span>
+        <p>AR / Game Design / Visual Design</p>
+      </div>
+
+      <div class="production-item">
+        <span>MY ROLE</span>
+        <p>AR制作 / キャラクターイラスト / 案内資料・ビジュアルデザイン</p>
+      </div>
+
+      <div class="production-item">
+        <span>TYPE</span>
+        <p>Workshop Project</p>
+      </div>
+    </div>
+
+    <p class="note">
+      ※掲載内容は制作当時の記録です。現在、当時のAR体験は再生できないため、
+      制作資料と画面素材を中心に紹介しています。
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    AR TREASURE HUNT / PORTFOLIO
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ヤバいアーティスト史 | DREAM REMNANTS</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #f2edf9;
+      font-family: "Yu Gothic", "Meiryo", sans-serif;
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(150, 115, 190, 0.28), transparent 45%),
+        radial-gradient(ellipse at 80% 55%, rgba(100, 95, 165, 0.22), transparent 45%),
+        linear-gradient(145deg, #17152b, #29213d 55%, #19182f);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      padding: 28px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .site-name {
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: #d9cbea;
+    }
+
+    .back-link {
+      font-size: 12px;
+      color: #c9bfdc;
+      letter-spacing: 1px;
+    }
+
+    .back-link:hover {
+      color: white;
+    }
+
+    main {
+      width: min(1000px, 88%);
+      margin: 0 auto;
+      padding: 70px 0 100px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 90px;
+    }
+
+    .eyebrow {
+      color: #c5a9e3;
+      font-size: 11px;
+      letter-spacing: 4px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: serif;
+      font-size: clamp(34px, 6vw, 58px);
+      font-weight: normal;
+      letter-spacing: 4px;
+      margin: 0 0 12px;
+    }
+
+    .subtitle {
+      color: #c7bad9;
+      font-size: 12px;
+      letter-spacing: 3px;
+    }
+
+    .cover-area {
+      width: min(560px, 100%);
+      margin: 40px auto 0;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .cover-placeholder {
+      aspect-ratio: 4 / 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      border: 1px dashed rgba(255,255,255,0.3);
+      border-radius: 10px;
+      color: #c9bfdc;
+      background: rgba(15,12,30,0.25);
+      text-align: center;
+    }
+
+    .cover-placeholder strong {
+      font-family: serif;
+      font-size: 24px;
+      font-weight: normal;
+      letter-spacing: 2px;
+    }
+
+    .cover-placeholder span {
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    section {
+      margin-top: 85px;
+    }
+
+    h2 {
+      font-family: serif;
+      font-size: 23px;
+      font-weight: normal;
+      letter-spacing: 3px;
+      margin: 0 0 24px;
+    }
+
+    .section-description {
+      color: #d0c7df;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 30px;
+    }
+
+    .page-item {
+      padding: 15px;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.055);
+    }
+
+    .page-placeholder {
+      aspect-ratio: 4 / 3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px dashed rgba(255,255,255,0.25);
+      border-radius: 8px;
+      background: rgba(15,12,30,0.25);
+      color: #bfb3d2;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    .page-item p {
+      color: #d8cde5;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin: 14px 0 0;
+    }
+
+    .information {
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.055);
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 13px;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: #bfb0d4;
+      letter-spacing: 1px;
+    }
+
+    .pdf-area {
+      margin-top: 35px;
+      text-align: center;
+    }
+
+    .pdf-link {
+      display: inline-block;
+      padding: 15px 30px;
+      border: 1px solid rgba(220,205,245,0.5);
+      border-radius: 30px;
+      color: #eee5fa;
+      font-size: 12px;
+      letter-spacing: 2px;
+      transition: 0.3s;
+    }
+
+    .pdf-link:hover {
+      background: rgba(220,205,245,0.15);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: #a99bbd;
+      font-size: 10px;
+      letter-spacing: 3px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 22px 6%;
+      }
+
+      main {
+        width: 88%;
+        padding-top: 50px;
+      }
+
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-row {
+        font-size: 12px;
+      }
+
+      section {
+        margin-top: 65px;
+      }
+    }
+    .book-cover {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.page-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.page-item:hover .page-image {
+  transform: translateY(-5px);
+}
+
+
+.booklet-section {
+  margin-top: 80px;
+  text-align: center;
+}
+
+.booklet-section h2 {
+  margin-bottom: 16px;
+}
+
+.booklet-section > p:not(.section-label) {
+  line-height: 1.9;
+  margin-bottom: 28px;
+}
+
+.pdf-viewer {
+  width: 100%;
+  height: 750px;
+  margin: 0 auto 28px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.pdf-viewer iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+@media (max-width: 700px) {
+  .pdf-viewer {
+    height: 550px;
+  }
+}
+
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="site-name">DREAM REMNANTS</div>
+    <a class="back-link" href="scrap-yard.html">← BACK TO EXHIBITION</a>
+  </header>
+
+  <main>
+
+    <div class="hero">
+      <div class="eyebrow">MEMORY / BOOK DESIGN</div>
+      <h1>ヤバいアーティスト史</h1>
+      <div class="subtitle">A BOOKLET ABOUT UNUSUAL ARTISTS</div>
+
+      <div class="cover-area">
+        <img
+  src="images/yabai-artists/cover.jpg"
+  alt="ヤバいアーティスト史の表紙"
+  class="book-cover"
+>
+      </div>
+    </div>
+
+    <section>
+      <h2>ABOUT THE BOOK</h2>
+      <p class="section-description">
+        画家・音楽家・文豪など、さまざまな分野で活躍した
+        アーティストたちの個性的なエピソードを紹介する冊子です。
+        テーマの選定からイラスト、誌面構成まで取り組み、
+        全16ページの冊子として制作しました。
+      </p>
+    </section>
+
+    <section>
+      <h2>SELECTED PAGES</h2>
+      <p class="section-description">
+        冊子の中から、特徴的なページをピックアップして紹介します。
+      </p>
+
+      
+<div class="page-grid">
+
+  <div class="page-item">
+    <img src="images/yabai-artists/contents.jpg"
+         alt="目次ページ"
+         class="page-image">
+    <p>PAGE 01 / CONTENTS</p>
+  </div>
+
+  <div class="page-item">
+    <img src="images/yabai-artists/painter-profile.jpg"
+         alt="画家の人物紹介ページ"
+         class="page-image">
+    <p>PAGE 02 / ARTIST PROFILE</p>
+  </div>
+
+  <div class="page-item">
+    <img src="images/yabai-artists/genre-analysis.jpg"
+         alt="ジャンルごとの比較・分析ページ"
+         class="page-image">
+    <p>PAGE 03 / GENRE ANALYSIS</p>
+  </div>
+
+  <div class="page-item">
+    <img src="images/yabai-artists/ranking.jpg"
+         alt="独自のランキングページ"
+         class="page-image">
+    <p>PAGE 04 / RANKING</p>
+  </div>
+
+</div>
+
+    </section>
+
+
+<section class="booklet-section">
+  <p class="section-label">FULL BOOKLET</p>
+  <h2>冊子全編</h2>
+  <p>
+    掲載したページ以外にも、各アーティストの紹介や
+    ジャンルごとの考察を収録しています。
+  </p>
+
+  <div class="pdf-viewer">
+    <iframe
+      src="files/yabai-artists-history.pdf"
+      title="ヤバいアーティスト史 全編"
+    ></iframe>
+  </div>
+
+  <a class="pdf-link"
+     href="files/yabai-artists-history.pdf"
+     target="_blank">
+    OPEN FULL BOOKLET →
+  </a>
+</section>
+
+
+    <section>
+      <h2>BOOK INFORMATION</h2>
+
+      <div class="information">
+        <div class="info-row">
+          <span class="info-label">TOOLS</span>
+          <span>Adobe InDesign</span>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">PAGES</span>
+          <span>16 pages</span>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">CATEGORY</span>
+          <span>Editorial Design</span>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">MY ROLE</span>
+          <span>Planning / Illustration / Layout</span>
+        </div>
+      </div>
+
+      <div class="pdf-area">
+        <!-- PDFを配置したらリンクを有効にします -->
+        <a class="pdf-link" href="files/yabai-artists-history.pdf" target="_blank">
+          VIEW FULL BOOKLET →
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    DREAM REMNANTS
+  </footer>
+
+</body>
+</html>

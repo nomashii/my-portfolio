@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>夢の跡地 | DREAM REMNANTS</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #fff8ff;
+      font-family: "Yu Gothic", "Meiryo", sans-serif;
+      background: #17152e;
+    }
+
+    /* 夜空の背景 */
+    .dream-world {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 32% 35%,
+          rgba(244, 174, 221, 0.48), transparent 42%),
+        radial-gradient(ellipse at 72% 22%,
+          rgba(158, 126, 210, 0.45), transparent 48%),
+        radial-gradient(ellipse at 50% 85%,
+          rgba(102, 105, 184, 0.45), transparent 55%),
+        linear-gradient(145deg,
+          #302044, #50416f 42%, #25294f 100%);
+    }
+
+    /* ぼんやりした光と霧 */
+    .dream-world::before,
+    .dream-world::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      z-index: -1;
+      pointer-events: none;
+      filter: blur(65px);
+      opacity: 0.65;
+    }
+
+    .dream-world::before {
+      background:
+        radial-gradient(ellipse at 25% 30%,
+          rgba(255, 205, 224, 0.45), transparent 32%),
+        radial-gradient(ellipse at 75% 55%,
+          rgba(177, 151, 231, 0.42), transparent 35%);
+      animation: mistMove 22s ease-in-out infinite alternate;
+    }
+
+    .dream-world::after {
+      background:
+        radial-gradient(ellipse at 50% 75%,
+          rgba(137, 151, 225, 0.32), transparent 38%);
+      animation: mistMove 28s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes mistMove {
+      from { transform: translate(-2%, -1%) scale(1); }
+      to { transform: translate(3%, 2%) scale(1.12); }
+    }
+
+    /* 星 */
+    .stars {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 9px 2px rgba(255, 230, 255, 0.7);
+      animation: twinkle 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from {
+        opacity: 0.2;
+        transform: scale(0.7);
+      }
+      to {
+        opacity: 0.9;
+        transform: scale(1.3);
+      }
+    }
+
+    /* ヘッダー */
+    header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 6%;
+    }
+
+    .site-name {
+      font-size: 13px;
+      letter-spacing: 4px;
+      color: rgba(255, 245, 255, 0.85);
+    }
+
+    .back-link {
+      color: rgba(255, 245, 255, 0.7);
+      font-size: 12px;
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+
+    .back-link:hover {
+      opacity: 1;
+    }
+
+    /* タイトル */
+    .intro {
+      position: relative;
+      z-index: 2;
+      padding: 55px 20px 0;
+      text-align: center;
+    }
+
+    .intro-label {
+      font-size: 10px;
+      letter-spacing: 5px;
+      color: rgba(255, 231, 255, 0.7);
+    }
+
+    .intro h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(34px, 6vw, 58px);
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-shadow: 0 0 25px rgba(255, 218, 255, 0.5);
+    }
+
+    .intro p {
+      font-size: 12px;
+      line-height: 2.2;
+      color: rgba(255, 245, 255, 0.72);
+      letter-spacing: 1px;
+    }
+
+    /* 展示空間 */
+    .exhibition {
+      position: relative;
+      z-index: 1;
+      width: min(1100px, 100%);
+      height: 560px;
+      margin: 15px auto 0;
+    }
+
+    /* 浮遊する作品 */
+    .orb {
+      position: absolute;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      border-radius: 50%;
+      color: white;
+      cursor: pointer;
+      background:
+        radial-gradient(circle at 32% 25%,
+          rgba(255, 255, 255, 0.8), transparent 12%),
+        radial-gradient(circle at 35% 30%,
+          rgba(255, 221, 249, 0.55), transparent 40%),
+        radial-gradient(circle at 65% 75%,
+          rgba(135, 139, 220, 0.65), transparent 55%),
+        rgba(202, 178, 232, 0.18);
+      box-shadow:
+        inset -10px -12px 25px rgba(50, 43, 100, 0.25),
+        inset 5px 5px 20px rgba(255, 255, 255, 0.2),
+        0 0 35px rgba(220, 190, 255, 0.22);
+      backdrop-filter: blur(5px);
+      transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        background 0.4s ease;
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .orb:hover {
+      transform: scale(1.12);
+      box-shadow:
+        inset -10px -12px 25px rgba(50, 43, 100, 0.2),
+        0 0 55px rgba(255, 220, 255, 0.55);
+      background-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .orb-number {
+      font-size: 10px;
+      letter-spacing: 2px;
+      opacity: 0.75;
+    }
+
+    .orb-name {
+      margin-top: 8px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.6);
+    }
+
+    @keyframes float {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -17px; }
+    }
+
+    /* 仮の展示位置 */
+    .orb-1 {
+      width: 145px;
+      height: 145px;
+      left: 14%;
+      top: 12%;
+      animation-delay: 0s;
+    }
+
+    .orb-2 {
+      width: 185px;
+      height: 185px;
+      left: 42%;
+      top: 30%;
+      animation-delay: -2s;
+    }
+
+    .orb-3 {
+      width: 125px;
+      height: 125px;
+      right: 12%;
+      top: 9%;
+      animation-delay: -4s;
+    }
+
+    .orb-4 {
+      width: 155px;
+      height: 155px;
+      left: 23%;
+      bottom: 8%;
+      animation-delay: -3s;
+    }
+
+    .orb-5 {
+      width: 115px;
+      height: 115px;
+      right: 18%;
+      bottom: 10%;
+      animation-delay: -1s;
+    }
+
+    /* 詳細表示 */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: rgba(14, 12, 35, 0.65);
+      backdrop-filter: blur(12px);
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      position: relative;
+      width: min(480px, 100%);
+      padding: 45px 30px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 24px;
+      background: rgba(91, 75, 133, 0.65);
+      box-shadow: 0 0 60px rgba(210, 175, 255, 0.2);
+    }
+
+    .modal-content h2 {
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: 3px;
+    }
+
+    .modal-content p {
+      color: rgba(255,255,255,0.75);
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .close-button {
+      margin-top: 20px;
+      padding: 10px 25px;
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 30px;
+      color: white;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .close-button:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      padding: 25px;
+      text-align: center;
+      color: rgba(255,255,255,0.45);
+      font-size: 10px;
+      letter-spacing: 3px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding: 20px 5%;
+      }
+
+      .intro {
+        padding-top: 35px;
+      }
+
+      .exhibition {
+        height: 650px;
+      }
+
+      .orb-1 {
+        width: 115px;
+        height: 115px;
+        left: 8%;
+        top: 7%;
+      }
+
+      .orb-2 {
+        width: 145px;
+        height: 145px;
+        left: auto;
+        right: 8%;
+        top: 30%;
+      }
+
+      .orb-3 {
+        width: 100px;
+        height: 100px;
+        right: auto;
+        left: 12%;
+        top: 44%;
+      }
+
+      .orb-4 {
+        width: 120px;
+        height: 120px;
+        left: 20%;
+        bottom: 7%;
+      }
+
+      .orb-5 {
+        width: 95px;
+        height: 95px;
+        right: 8%;
+        bottom: 8%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="dream-world">
+
+    <div class="stars" id="stars"></div>
+
+    <header>
+      <div class="site-name">DREAM REMNANTS</div>
+      <a href="index.html" class="back-link">← PORTFOLIO</a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="intro-label">A PLACE BETWEEN DREAMS AND MEMORIES</div>
+        <h1>夢の跡地</h1>
+        <p>
+          ここは、夢の中に置いてきたものたちが漂う場所。<br>
+          どうぞ、気になるものに触れてみてください。
+        </p>
+      </section>
+
+      <section class="exhibition">
+
+        <button class="orb orb-1" data-name="ARCHIVE 01">
+          <span class="orb-number">01</span>
+          <span class="orb-name">MEMORY</span>
+        </button>
+
+        <button class="orb orb-2" data-name="ARCHIVE 02">
+          <span class="orb-number">02</span>
+          <span class="orb-name">FRAGMENT</span>
+        </button>
+
+        <button class="orb orb-3" data-name="ARCHIVE 03">
+          <span class="orb-number">03</span>
+          <span class="orb-name">TRACE</span>
+        </button>
+
+        <button class="orb orb-4" data-name="ARCHIVE 04">
+          <span class="orb-number">04</span>
+          <span class="orb-name">DREAM</span>
+        </button>
+
+        <button class="orb orb-5" data-name="ARCHIVE 05">
+          <span class="orb-number">05</span>
+          <span class="orb-name">RECORD</span>
+        </button>
+
+      </section>
+    </main>
+
+    <footer>
+      DREAM REMNANTS / A COLLECTION OF MEMORIES
+    </footer>
+
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h2 id="modal-title">ARCHIVE</h2>
+      <p>
+        ここに作品の詳細や制作資料が表示されます。<br>
+        まだ、この場所に記録はありません。
+      </p>
+      <button class="close-button" id="close-modal">CLOSE</button>
+    </div>
+  </div>
+
+  <script>
+    // 星をランダムに配置
+    const stars = document.getElementById("stars");
+
+    for (let i = 0; i < 110; i++) {
+      const star = document.createElement("span");
+      star.className = "star";
+
+      const size = Math.random() * 3 + 1;
+
+      star.style.width = size + "px";
+      star.style.height = size + "px";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.top = Math.random() * 100 + "%";
+      star.style.animationDelay = Math.random() * 4 + "s";
+      star.style.animationDuration = (2 + Math.random() * 4) + "s";
+
+      stars.appendChild(star);
+    }
+
+    // 展示物をクリックして詳細を開く
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modal-title");
+    const closeButton = document.getElementById("close-modal");
+
+    document.querySelectorAll(".orb").forEach(orb => {
+      orb.addEventListener("click", () => {
+        modalTitle.textContent = orb.dataset.name;
+        modal.classList.add("open");
+      });
+    });
+
+    // 詳細を閉じる
+    closeButton.addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        modal.classList.remove("open");
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        modal.classList.remove("open");
+      }
+    });
+  </script>
+
+</body>
+</html>

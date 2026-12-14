@@ -292,95 +292,73 @@
     .github-project-link .github-mark { font-size: 19px; line-height: 1; }
 
 
-/* ===== ColorinPallet Paint Invitation ===== */
+
+
+
+/* ===== Paint Invitation ===== */
 
 .paint-invite {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 55px auto 65px;
-  padding: 20px;
+  position: fixed;
+  right: -35px;
+  bottom: 25px;
+  z-index: 4900;
+  margin: 0;
+  padding: 0;
 }
 
 .paint-invite-button {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 24px;
+  justify-content: flex-end;
+  padding: 0;
   border: none;
   background: transparent;
   cursor: pointer;
-  padding: 10px 20px;
   color: inherit;
   transition: transform 0.25s ease;
 }
 
 .paint-invite-button:hover {
-  transform: scale(1.04);
+  transform: translateX(-10px);
 }
 
 .paint-invite-button img {
-  width: clamp(120px, 18vw, 190px);
+  display: block;
+  width: 145px;
   height: auto;
   object-fit: contain;
   animation: ghost-float 2.5s ease-in-out infinite;
-  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.12));
+  filter: drop-shadow(0 6px 5px rgba(0,0,0,0.12));
 }
 
 .paint-invite-message {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 22px 28px;
-  border: 3px solid #29264a;
-  border-radius: 22px;
-  background: #fff;
-  box-shadow: 5px 5px 0 #29264a;
-  text-align: left;
+  position: absolute;
+  top: 5px;
+  left: -65px;
+  padding: 8px 12px;
+  border: 2px solid #29264a;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 3px 3px 0 #29264a;
+  white-space: nowrap;
 }
 
 .paint-invite-message strong {
   font-family: "Bungee", sans-serif;
-  font-size: clamp(20px, 3vw, 30px);
+  font-size: 12px;
   color: #ff6699;
 }
 
-.paint-invite-message span {
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.paint-invite-message::before {
-  content: "";
-  position: absolute;
-  left: -12px;
-  top: 38px;
-  width: 20px;
-  height: 20px;
-  background: #fff;
-  border-left: 3px solid #29264a;
-  border-bottom: 3px solid #29264a;
-  transform: rotate(45deg);
-}
-
 @keyframes ghost-float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 520px) {
   .paint-invite {
-    margin: 35px auto 45px;
-  }
-
-  .paint-invite-button {
-    gap: 12px;
-    padding: 8px;
+    right: -42px;
+    bottom: 18px;
   }
 
   .paint-invite-button img {
@@ -388,13 +366,16 @@
   }
 
   .paint-invite-message {
-    padding: 15px 16px;
+    left: -58px;
+    top: 0;
+    padding: 6px 9px;
   }
 
-  .paint-invite-message span {
-    font-size: 12px;
+  .paint-invite-message strong {
+    font-size: 10px;
   }
 }
+
 
   </style>
 </head>
@@ -423,12 +404,15 @@
             5人チームで約2か月かけて制作し、私は主にタイトル画面やプレイヤー操作、
             色変更・塗りの処理など、ゲーム画面と操作に関わる実装を担当しました。
           </p>
-          <div class="project-tags">
-            <span>UNITY</span><span>C#</span><span>2D ACTION</span><span>TEAM DEVELOPMENT</span>
-          </div>
-          <a class="github-project-link" href="https://github.com/nomashii/ColorinPallet" target="_blank" rel="noopener noreferrer">
-            <span class="github-mark" aria-hidden="true">◉</span> GitHubでプロジェクトを見る <span aria-hidden="true">↗</span>
-          </a>
+         
+<section class="paint-invite">
+  <button type="button" class="paint-invite-button" id="paint-start">
+    <img src="images/colorinpallet-ghost.png" alt="ColorinPalletの案内キャラクター">
+    <span class="paint-invite-message">
+      <strong>TOUCH ME!</strong>
+    </span>
+  </button>
+</section>
 
         </div>
         <div class="detail-hero-image">
