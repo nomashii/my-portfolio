@@ -1596,22 +1596,33 @@ body {
 }
 
 .dream-entrance {
-  display: flex;
-  justify-content: space-between;
+  display: inline-flex;
   align-items: center;
-  margin-top: 28px;
-  padding: 16px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  gap: 14px;
+  margin-top: 8px;
+  padding: 14px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
   font-size: 13px;
   font-weight: 700;
+  transition: transform 0.3s, background 0.3s, color 0.3s;
 }
 
 .dream-entrance span {
-  font-size: 21px;
+  font-size: 17px;
+  line-height: 1;
 }
 
 .dream-entrance:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.16);
   color: #ffd9f4;
+}
+
+.dream-entrance:focus-visible {
+  outline: 2px solid #ffd9f4;
+  outline-offset: 3px;
 }
 
 @media (max-width: 760px) {
