@@ -210,6 +210,19 @@
       opacity: 0.75;
     }
 
+    a.orb {
+      text-decoration: none;
+    }
+
+    .orb-work {
+      margin-top: 6px;
+      padding: 0 12px;
+      font-size: 10px;
+      line-height: 1.6;
+      text-align: center;
+      color: rgba(255, 245, 255, 0.85);
+    }
+
     .orb-name {
       margin-top: 8px;
       font-size: 13px;
@@ -411,29 +424,34 @@
 
       <section class="exhibition">
 
-        <button class="orb orb-1" data-name="ARCHIVE 01">
+        <a class="orb orb-1" href="work-yabai-artists.html" aria-label="ヤバいアーティスト史の記録を見る">
           <span class="orb-number">01</span>
           <span class="orb-name">MEMORY</span>
-        </button>
+          <span class="orb-work">ヤバいアーティスト史</span>
+        </a>
 
-        <button class="orb orb-2" data-name="ARCHIVE 02">
+        <a class="orb orb-2" href="work-collage.html" aria-label="COLLAGEの記録を見る">
           <span class="orb-number">02</span>
           <span class="orb-name">FRAGMENT</span>
-        </button>
+          <span class="orb-work">COLLAGE</span>
+        </a>
 
-        <button class="orb orb-3" data-name="ARCHIVE 03">
+        <a class="orb orb-3" href="work-sapporo-ar.html" aria-label="AR TREASURE HUNTの記録を見る">
           <span class="orb-number">03</span>
           <span class="orb-name">TRACE</span>
-        </button>
+          <span class="orb-work">AR TREASURE HUNT</span>
+        </a>
 
-        <button class="orb orb-4" data-name="ARCHIVE 04">
+        <a class="orb orb-4" href="work-never-catch-me.html" aria-label="NEVER CATCH MEの記録を見る">
           <span class="orb-number">04</span>
           <span class="orb-name">DREAM</span>
-        </button>
+          <span class="orb-work">NEVER CATCH ME</span>
+        </a>
 
         <button class="orb orb-5" data-name="ARCHIVE 05">
           <span class="orb-number">05</span>
           <span class="orb-name">RECORD</span>
+          <span class="orb-work">？？？</span>
         </button>
 
       </section>
@@ -449,8 +467,8 @@
     <div class="modal-content">
       <h2 id="modal-title">ARCHIVE</h2>
       <p>
-        ここに作品の詳細や制作資料が表示されます。<br>
-        まだ、この場所に記録はありません。
+        この記録は、まだ眠っています。<br>
+        次の作品がここに漂ってくる日をお楽しみに。
       </p>
       <button class="close-button" id="close-modal">CLOSE</button>
     </div>

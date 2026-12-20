@@ -31,6 +31,8 @@ filterButtons.forEach((button) => {
 workCards.forEach((card) => {
   const openButton = card.querySelector(".work-open");
 
+  if (!openButton || !modal) return;
+
   openButton.addEventListener("click", () => {
     modalTitle.textContent = card.dataset.title;
     modalType.textContent = card.dataset.type;
@@ -41,12 +43,14 @@ workCards.forEach((card) => {
 });
 
 // 閉じるボタン
-closeButton.addEventListener("click", () => {
-  modal.close();
-});
+if (closeButton && modal) {
+  closeButton.addEventListener("click", () => {
+    modal.close();
+  });
+}
 
 // ダイアログの外側をクリックしたら閉じる
-modal.addEventListener("click", (event) => {
+if (modal) modal.addEventListener("click", (event) => {
   if (event.target === modal) {
     modal.close();
   }
