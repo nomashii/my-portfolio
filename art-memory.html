@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ART MEMORY — Discord上で友人たちのイラストを登録・整理・検索できるデジタルアーカイブBot。">
+  <title>ART MEMORY | S. PORTFOLIO</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --art-paper: #f4f2fb;
+      --art-white: #fffdf9;
+      --art-ink: #26273d;
+      --art-muted: #6f7086;
+      --art-blurple: #5865f2;
+      --art-blurple-dark: #4752c4;
+      --art-pink: #eb459e;
+      --art-line: #ddd9f2;
+      --discord-bg: #313338;
+      --discord-panel: #2b2d31;
+      --discord-text: #dbdee1;
+      --discord-muted: #b5bac1;
+      --art-mono: 'DM Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--art-paper); color: var(--art-ink); font-family: 'Noto Sans JP', sans-serif; }
+    .header { background: rgba(255,253,249,.96); border-bottom: 1px solid var(--art-line); }
+
+    /* ===== Hero ===== */
+    .art-hero {
+      position: relative; overflow: hidden;
+      padding: 28px 9% 84px;
+      background:
+        radial-gradient(circle at 88% 8%, rgba(88,101,242,.16), transparent 42%),
+        radial-gradient(circle at 4% 92%, rgba(235,69,158,.10), transparent 40%),
+        var(--art-white);
+      border-bottom: 1px solid var(--art-line);
+    }
+    .art-breadcrumb { display:flex; flex-wrap:wrap; gap:11px; margin-bottom:60px; color:var(--art-muted); font:10px var(--art-mono); letter-spacing:.16em; }
+    .art-breadcrumb a { color:inherit; text-decoration:none; }
+    .art-breadcrumb a:hover { color:var(--art-blurple); }
+    .art-hero-grid { display:grid; grid-template-columns:.92fr 1.08fr; gap:60px; align-items:center; }
+    .art-kicker,.art-eyebrow { color:var(--art-blurple); font:500 10px var(--art-mono); letter-spacing:.22em; text-transform:uppercase; }
+    .art-title { margin:18px 0 8px; font-size:clamp(48px,6.5vw,86px); font-weight:700; line-height:.98; letter-spacing:-.03em; }
+    .art-title span { display:block; margin-top:14px; font-size:clamp(17px,2vw,24px); font-weight:500; letter-spacing:.1em; color:var(--art-blurple-dark); }
+    .art-tagline { margin:26px 0 16px; color:var(--art-pink); font-size:14px; font-weight:600; letter-spacing:.06em; }
+    .art-lead { max-width:460px; color:var(--art-muted); font-size:12.5px; line-height:2.35; font-weight:300; }
+    .art-tech { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+    .art-tech span { padding:8px 13px; border:1px solid var(--art-line); border-radius:999px; background:#fff; color:var(--art-ink); font:11px var(--art-mono); letter-spacing:.06em; }
+    .art-github-button {
+      display:inline-flex; align-items:center; gap:10px; margin-top:28px;
+      padding:14px 22px; border-radius:999px; background:var(--art-ink); color:#fff;
+      font-size:12px; font-weight:600; letter-spacing:.05em; text-decoration:none;
+      transition:background .2s, transform .2s;
+    }
+    .art-github-button:hover { background:var(--art-blurple); transform:translateY(-2px); }
+    .art-github-button span { font-size:15px; }
+
+    /* ===== Discord chat mock ===== */
+    .discord-mock {
+      border-radius:16px; overflow:hidden; background:var(--discord-bg); color:var(--discord-text);
+      box-shadow:0 24px 55px rgba(38,39,61,.28); font-size:13px;
+    }
+    .discord-mock-head {
+      display:flex; align-items:center; gap:8px; padding:13px 18px;
+      background:var(--discord-panel); border-bottom:1px solid rgba(0,0,0,.35);
+      font-weight:600; font-size:13px;
+    }
+    .discord-mock-head .hash { color:var(--discord-muted); font-size:17px; font-weight:400; }
+    .discord-mock-head small { margin-left:auto; color:var(--discord-muted); font:9px var(--art-mono); letter-spacing:.14em; }
+    .discord-mock-body { padding:20px 18px 8px; display:flex; flex-direction:column; gap:18px; }
+    .discord-msg { display:flex; gap:13px; align-items:flex-start; }
+    .discord-avatar {
+      flex:0 0 auto; width:38px; height:38px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:15px; font-weight:700; color:#fff; background:var(--art-blurple);
+    }
+    .discord-avatar.user { background:#57a773; }
+    .discord-msg-main { min-width:0; }
+    .discord-name { font-size:13.5px; font-weight:600; color:#fff; }
+    .discord-name .bot-tag {
+      margin-left:6px; padding:1px 6px; border-radius:4px; vertical-align:1px;
+      background:var(--art-blurple); color:#fff; font-size:9px; font-weight:700; letter-spacing:.04em;
+    }
+    .discord-time { margin-left:7px; color:var(--discord-muted); font-size:10.5px; }
+    .discord-text { margin-top:3px; line-height:1.75; }
+    .discord-embed {
+      margin-top:9px; max-width:400px; padding:13px 15px; border-radius:6px;
+      background:var(--discord-panel); border-left:4px solid var(--art-blurple);
+    }
+    .discord-embed h4 { margin:0 0 5px; font-size:13.5px; color:#fff; }
+    .discord-embed p { margin:0; color:var(--discord-muted); font-size:12px; line-height:1.8; }
+    .discord-artwork {
+      margin-top:11px; aspect-ratio:16/10; border-radius:6px;
+      display:flex; align-items:center; justify-content:center; flex-direction:column; gap:6px;
+      background:
+        radial-gradient(circle at 78% 22%, rgba(255,255,255,.75) 0 9%, transparent 10%),
+        linear-gradient(145deg,#8ea2ff 0%,#5865f2 48%,#eb459e 115%);
+      color:rgba(255,255,255,.92); font:10px var(--art-mono); letter-spacing:.18em;
+    }
+    .discord-artwork strong { font-size:21px; letter-spacing:.28em; font-weight:500; }
+    .discord-reactions { display:flex; gap:7px; margin-top:10px; }
+    .discord-reactions span {
+      padding:3px 9px; border-radius:7px; background:rgba(88,101,242,.22);
+      border:1px solid rgba(88,101,242,.65); font-size:11.5px;
+    }
+    .discord-input {
+      margin:14px 18px 18px; padding:12px 15px; border-radius:9px;
+      background:#383a40; color:#949ba4; font-size:12.5px;
+    }
+    .art-mock-caption { display:flex; justify-content:space-between; gap:12px; padding:13px 4px 0; color:var(--art-muted); font:10px var(--art-mono); letter-spacing:.12em; }
+
+    .art-facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:64px; border-top:1px solid var(--art-line); border-bottom:1px solid var(--art-line); }
+    .art-fact { padding:18px 14px 18px 0; }
+    .art-fact + .art-fact { padding-left:20px; border-left:1px solid var(--art-line); }
+    .art-fact span { display:block; margin-bottom:8px; color:var(--art-blurple); font:10px var(--art-mono); letter-spacing:.16em; }
+    .art-fact strong { font-size:12px; font-weight:600; }
+
+    /* ===== Sections ===== */
+    .art-section { padding:86px 9%; }
+    .art-section:nth-of-type(even) { background:var(--art-white); }
+    .art-section-head { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:38px; }
+    .art-section-head h2 { margin:10px 0 0; font-size:clamp(32px,4.4vw,52px); font-weight:700; line-height:1.08; letter-spacing:-.02em; }
+    .art-section-head h2 small { display:block; margin-top:9px; font-size:14px; font-weight:500; letter-spacing:.08em; color:var(--art-blurple-dark); }
+    .art-section-head > p { max-width:340px; margin:0; color:var(--art-muted); font-size:11.5px; line-height:2; }
+    .art-overview { display:grid; grid-template-columns:1.1fr .9fr; gap:46px; align-items:start; }
+    .art-copy { color:var(--art-muted); font-size:12.5px; line-height:2.35; font-weight:300; }
+    .art-copy p { margin:0 0 18px; }
+    .art-quote { padding:28px 30px; border:1px solid var(--art-line); border-radius:16px; background:#f7f5ff; }
+    .art-quote .quote-mark { color:var(--art-blurple); font-size:38px; line-height:.8; font-weight:700; }
+    .art-quote h3 { margin:12px 0; font-size:18px; }
+    .art-quote p { margin:0; color:var(--art-muted); font-size:11.5px; line-height:2.1; }
+
+    .art-feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .art-feature { padding:26px; border:1px solid var(--art-line); border-radius:16px; background:var(--art-white); }
+    .art-section:nth-of-type(even) .art-feature { background:var(--art-paper); }
+    .art-feature .icon {
+      width:42px; height:42px; margin-bottom:16px; border-radius:13px;
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(88,101,242,.13); color:var(--art-blurple-dark); font-size:19px;
+    }
+    .art-feature .number { color:var(--art-blurple); font:10px var(--art-mono); letter-spacing:.14em; }
+    .art-feature h3 { margin:9px 0 10px; font-size:15.5px; }
+    .art-feature p { margin:0; color:var(--art-muted); font-size:11.5px; line-height:2.05; }
+
+    /* gallery placeholder */
+    .art-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .art-gallery-card { margin:0; overflow:hidden; border:1px solid var(--art-line); border-radius:16px; background:#fff; }
+    .art-gallery-visual { aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.94); font:10px var(--art-mono); letter-spacing:.2em; }
+    .art-gallery-visual.v1 { background:linear-gradient(145deg,#8ea2ff,#5865f2); }
+    .art-gallery-visual.v2 { background:linear-gradient(145deg,#f2a7c9,#eb459e); }
+    .art-gallery-visual.v3 { background:linear-gradient(145deg,#7fd1c0,#2e9e86); }
+    .art-gallery-card figcaption { padding:15px 17px 17px; color:var(--art-muted); font-size:11px; line-height:1.9; }
+    .art-gallery-card figcaption strong { display:block; margin-bottom:3px; color:var(--art-ink); font-size:13.5px; }
+    .art-note { margin-top:22px; padding:16px 20px; border-left:3px solid var(--art-blurple); border-radius:0 10px 10px 0; background:#efedfd; color:var(--art-muted); font-size:11.5px; line-height:2; }
+
+    .art-future { padding:32px 34px; border-radius:18px; background:var(--discord-panel); color:var(--discord-text); }
+    .art-future h3 { margin:0 0 12px; color:#fff; font-size:21px; }
+    .art-future p { margin:0; color:var(--discord-muted); font-size:12px; line-height:2.2; }
+    .art-back { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:44px; padding:18px 0; border-bottom:1px solid var(--art-ink); color:var(--art-ink); text-decoration:none; font-size:12px; font-weight:600; }
+    .art-back span { color:var(--art-blurple); font-size:22px; }
+    .art-back:hover { color:var(--art-blurple); }
+    .art-footer { padding:30px 9%; background:#1e1f22; color:#c9cbd6; }
+    .art-footer-inner { display:flex; justify-content:space-between; align-items:center; gap:20px; font:11px var(--art-mono); letter-spacing:.12em; }
+    .art-footer a { color:inherit; text-decoration:none; }
+    .art-footer a:hover { color:#fff; }
+
+    @media(max-width:900px) {
+      .art-feature-grid,.art-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media(max-width:760px) {
+      .art-hero { padding:28px 6% 64px; }
+      .art-breadcrumb { margin-bottom:42px; }
+      .art-hero-grid,.art-overview { grid-template-columns:1fr; gap:36px; }
+      .art-facts { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:44px; }
+      .art-fact:nth-child(3) { border-left:0; padding-left:0; border-top:1px solid var(--art-line); }
+      .art-fact:nth-child(4) { border-top:1px solid var(--art-line); }
+      .art-section { padding:65px 6%; }
+      .art-section-head { align-items:start; flex-direction:column; }
+    }
+    @media(max-width:520px) {
+      .art-feature-grid,.art-gallery { grid-template-columns:1fr; }
+      .art-feature,.art-future { padding:22px; }
+      .art-footer-inner { align-items:flex-start; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="logo">S. PORTFOLIO<span>®</span></a>
+    <nav>
+      <a href="index.html#works">WORKS</a>
+      <a href="index.html#about">ABOUT</a>
+      <a href="index.html#contact">CONTACT</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="art-hero">
+      <div class="art-breadcrumb">
+        <a href="index.html">PORTFOLIO</a><span>/</span><a href="index.html#web">WEB PROJECTS</a><span>/</span><span>ART MEMORY</span>
+      </div>
+      <div class="art-hero-grid">
+        <div>
+          <span class="art-kicker">DISCORD BOT / ILLUSTRATION ARCHIVE</span>
+          <h1 class="art-title">ART<span>MEMORY</span></h1>
+          <p class="art-tagline">みんなのイラストを、会話の中で集めて残す。</p>
+          <p class="art-lead">
+            イラストを描く友人3人のグループのために制作しているDiscord Botです。
+            Botキャラクター「琴真 志乃（ことま しの）」に話しかけることで、
+            作品の登録・整理・検索ができ、流れていってしまう投稿をアーカイブとして残せます。
+          </p>
+          <div class="art-tech"><span>Node.js</span><span>discord.js</span><span>JSON</span><span>Supabase（移行予定）</span></div>
+          <a class="art-github-button" href="https://github.com/nomashii/ART-MEMORY" target="_blank" rel="noopener">
+            GitHubでコードを見る <span>↗</span>
+          </a>
+        </div>
+        <div>
+          <!-- スクリーンショット差し替え箇所：実際のDiscord画面を撮ったら、このモックと置き換える -->
+          <div class="discord-mock" role="img" aria-label="志乃との会話例を示すDiscord風のモック画面">
+            <div class="discord-mock-head"><span class="hash">#</span> イラスト置き場 <small>ART MEMORY</small></div>
+            <div class="discord-mock-body">
+              <div class="discord-msg">
+                <div class="discord-avatar user" aria-hidden="true">友</div>
+                <div class="discord-msg-main">
+                  <span class="discord-name">友人</span><span class="discord-time">今日 21:04</span>
+                  <div class="discord-text">しの、この絵を登録して！</div>
+                </div>
+              </div>
+              <div class="discord-msg">
+                <div class="discord-avatar" aria-hidden="true">志</div>
+                <div class="discord-msg-main">
+                  <span class="discord-name">琴真 志乃<span class="bot-tag">BOT</span></span><span class="discord-time">今日 21:04</span>
+                  <div class="discord-text">登録しました。アーカイブに追加しておきますね。</div>
+                  <div class="discord-embed">
+                    <h4>作品を登録しました</h4>
+                    <p>作者・元ネタ・キャラクターを紐づけて保存。あとから検索やランダム表示で見返せます。</p>
+                    <div class="discord-artwork"><strong>ARTWORK</strong><span>ILLUSTRATION ARCHIVE</span></div>
+                  </div>
+                  <div class="discord-reactions"><span>♥ 3</span><span>★ お気に入り</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="discord-input">#イラスト置き場 へメッセージを送信</div>
+          </div>
+          <div class="art-mock-caption"><span>FIG. 01 — CHAT WITH SHINO</span><span>IMAGE: MOCK</span></div>
+        </div>
+      </div>
+      <div class="art-facts">
+        <div class="art-fact"><span>TYPE</span><strong>個人制作 / Discord Bot</strong></div>
+        <div class="art-fact"><span>ROLE</span><strong>企画・設計・実装</strong></div>
+        <div class="art-fact"><span>STATUS</span><strong>開発中</strong></div>
+        <div class="art-fact"><span>CONCEPT</span><strong>友人同士のイラストアーカイブ</strong></div>
+      </div>
+    </section>
+
+    <section class="art-section">
+      <div class="art-section-head">
+        <div><span class="art-eyebrow">01 / CONCEPT</span><h2>Why I Built It<small>制作のきっかけ</small></h2></div>
+        <p>チャットに流れて消えてしまう絵を、ちゃんと残せる場所へ。</p>
+      </div>
+      <div class="art-overview">
+        <div class="art-copy">
+          <p>友人たちと定期的にイラストを描いてDiscordに投稿していますが、チャット形式では過去の作品がどんどん流れていき、後から見返すのが難しくなります。</p>
+          <p>そこで、投稿されたイラストを作品として登録し、作者・元ネタ・キャラクターごとに整理して検索できるBotを制作しています。操作はコマンドの暗記ではなく、Botキャラクター「琴真 志乃」に日本語で話しかける形を目指しています。</p>
+          <p>単なる保存庫ではなく、保存したイラストで遊べる機能も加えて、グループの思い出が積み重なっていく場所にしたいと考えています。</p>
+        </div>
+        <aside class="art-quote">
+          <div class="quote-mark">“</div>
+          <h3>登録しました。アーカイブに追加しておきますね。</h3>
+          <p>志乃との会話を通じて、作品がひとつずつ記憶として残っていく。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="art-section">
+      <div class="art-section-head">
+        <div><span class="art-eyebrow">02 / FEATURES</span><h2>What Shino Can Do<small>実装している機能</small></h2></div>
+        <p>作品を登録するだけでなく、関連付けて探せるアーカイブとして設計しています。</p>
+      </div>
+      <div class="art-feature-grid">
+        <article class="art-feature"><div class="icon" aria-hidden="true">🖼</div><span class="number">01 / REGISTER</span><h3>作品登録</h3><p>画像付きで作品を登録し、タイトルや説明文を付けて保存。作者と登録者は分けて管理します。</p></article>
+        <article class="art-feature"><div class="icon" aria-hidden="true">🔍</div><span class="number">02 / SEARCH</span><h3>検索・一覧・詳細</h3><p>作品名で検索したり、一覧や詳細表示で見返したりできます。ランダム表示で過去作との再会も。</p></article>
+        <article class="art-feature"><div class="icon" aria-hidden="true">🎨</div><span class="number">03 / AUTHOR</span><h3>作者管理</h3><p>誰が描いた作品かを管理し、作者ごとの作品数や一覧を確認できます。</p></article>
+        <article class="art-feature"><div class="icon" aria-hidden="true">📚</div><span class="number">04 / SOURCE</span><h3>元ネタ管理</h3><p>作品の元になったシリーズを正式名称と別名で管理し、作品と関連付けられます。</p></article>
+        <article class="art-feature"><div class="icon" aria-hidden="true">👤</div><span class="number">05 / CHARACTER</span><h3>キャラクター管理</h3><p>登場キャラクターを登録し、元ネタや作品と関連付け。同名でも別人なら別々に管理します。</p></article>
+        <article class="art-feature"><div class="icon" aria-hidden="true">♥</div><span class="number">06 / REACTION</span><h3>コメント・お気に入り</h3><p>作品にコメントを残したり、お気に入り登録して後からまとめて見返したりできます。</p></article>
+      </div>
+    </section>
+
+    <section class="art-section">
+      <div class="art-section-head">
+        <div><span class="art-eyebrow">03 / ARCHIVE</span><h2>Inside the Archive<small>アーカイブのイメージ</small></h2></div>
+        <p>登録された作品は、作者・元ネタ・キャラクターの軸でたどれるようになります。</p>
+      </div>
+      <!-- スクリーンショット差し替え箇所：自分の作品やダミーデータで撮った画面に置き換える -->
+      <div class="art-gallery">
+        <figure class="art-gallery-card">
+          <div class="art-gallery-visual v1">BY AUTHOR</div>
+          <figcaption><strong>01. 作者から探す</strong>描いた人ごとに作品をまとめて見返せます。</figcaption>
+        </figure>
+        <figure class="art-gallery-card">
+          <div class="art-gallery-visual v2">BY SOURCE</div>
+          <figcaption><strong>02. 元ネタから探す</strong>同じシリーズの作品を横断してたどれます。</figcaption>
+        </figure>
+        <figure class="art-gallery-card">
+          <div class="art-gallery-visual v3">BY CHARACTER</div>
+          <figcaption><strong>03. キャラクターから探す</strong>推しキャラの登場作品を集めて見られます。</figcaption>
+        </figure>
+      </div>
+      <div class="art-note">※掲載ビジュアルはデザインイメージです。実際の作品データとイラストはグループ内だけで扱い、公開していません。</div>
+    </section>
+
+    <section class="art-section">
+      <div class="art-section-head">
+        <div><span class="art-eyebrow">04 / DESIGN</span><h2>Building the System<small>設計の工夫</small></h2></div>
+        <p>長く使い続けられるアーカイブにするために、データの持ち方を工夫しています。</p>
+      </div>
+      <div class="art-overview">
+        <div class="art-copy">
+          <p>作品・元ネタ・キャラクターは、名前ではなく一意のIDで関連付けています。名前が変わったり表記が揺れたりしても、関連が壊れないようにするためです。</p>
+          <p>同じ名前のキャラクターが複数いる場合も、自動で同一人物に統合せず、元ネタ情報を提示して選べるようにしています。同名・別人の区別は、アーカイブの正確さに関わる大事なポイントです。</p>
+          <p>現在はJSONファイルでデータを保存していますが、将来的にはSupabaseへ移行し、BotとDiscord Activityが同じデータを扱える構成を目指しています。</p>
+        </div>
+        <aside class="art-quote">
+          <div class="quote-mark">✦</div>
+          <h3>Development in Progress</h3>
+          <p>機能を小さく区切って実装し、Discord上で動作確認しながら少しずつ育てています。</p>
+        </aside>
+      </div>
+      <div class="art-tech"><span>Node.js</span><span>discord.js</span><span>JavaScript</span><span>JSON</span><span>Supabase（移行予定）</span></div>
+    </section>
+
+    <section class="art-section">
+      <div class="art-section-head">
+        <div><span class="art-eyebrow">05 / FUTURE</span><h2>To Be Continued<small>これからの展望</small></h2></div>
+        <p>会話で集めて、画面で楽しむ。Discordの中で完結するアーカイブへ。</p>
+      </div>
+      <div class="art-future">
+        <h3>From chat to gallery.</h3>
+        <p>今後はタグ管理や、保存したイラストで遊べる機能を追加していく予定です。最終的にはDiscord Activityとしてギャラリー画面を実装し、志乃に登録してもらった作品を、みんなで眺めて楽しめる場所にしたいと考えています。</p>
+      </div>
+      <a class="art-back" href="index.html#web">ポートフォリオの作品一覧へ戻る <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="art-footer">
+    <div class="art-footer-inner">
+      <a href="index.html" class="logo">S. PORTFOLIO®</a>
+      <span>© 2026 CREATIVE PORTFOLIO</span>
+      <a href="index.html#home">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
