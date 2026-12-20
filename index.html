@@ -47,7 +47,7 @@
 
     <div class="intro-visual">
       <div class="intro-image-frame">
-        <img src="images/colorinpallet-title.png"
+        <img src="images/colorinpallet-main.png"
              alt="制作したゲームのメイン画面">
         <span class="image-sticker">LET'S PLAY!</span>
       </div>
@@ -58,7 +58,6 @@
   </section>
 
   <!-- 02：ゲーム作品 -->
-  <div id="works"></div>
   <section class="portfolio-section games-section" id="games">
     <div class="section-heading">
       <div>
@@ -190,63 +189,13 @@
       </article>
 
 
-    </div>
-  </section>
-
-  <!-- 05：夢の跡地（アーカイブ作品） -->
-  <section class="portfolio-section dream-section" id="dream">
-    <div class="section-heading">
-      <div>
-        <span class="eyebrow">04 / DREAM REMNANTS</span>
-        <h2>夢の跡地<span class="blue-dot">.</span></h2>
-      </div>
-      <p>夢の中に置いてきたものたちが漂う、もうひとつの展示室。</p>
-    </div>
-
-    <p class="dream-lead">
-      授業課題やワークショップで制作した作品を、「夢の跡地」という
-      架空の展示空間に集めました。浮かぶ光に触れると、各作品の記録へ移動します。
-    </p>
-
-    <a href="scrap-yard.html" class="dream-entrance">
-      展示室「夢の跡地」へ入る <span aria-hidden="true">↗</span>
-    </a>
-
-    <div class="dream-grid">
-      <a class="dream-card" href="work-yabai-artists.html">
-        <span class="dream-card-number">01 / MEMORY</span>
-        <h3>ヤバいアーティスト史</h3>
-        <p>画家・音楽家・文豪の個性的なエピソードを紹介する全16ページの冊子。</p>
-        <span class="dream-card-link">記録を見る ↗</span>
-      </a>
-      <a class="dream-card" href="work-collage.html">
-        <span class="dream-card-number">02 / FRAGMENT</span>
-        <h3>COLLAGE</h3>
-        <p>写真にキャラクターや文字を重ね、現実と空想が交差する世界を描いたコラージュ。</p>
-        <span class="dream-card-link">記録を見る ↗</span>
-      </a>
-      <a class="dream-card" href="work-sapporo-ar.html">
-        <span class="dream-card-number">03 / TRACE</span>
-        <h3>AR TREASURE HUNT</h3>
-        <p>札幌オリンピックミュージアムを舞台にした、AR宝探しゲームと案内用紙の制作。</p>
-        <span class="dream-card-link">記録を見る ↗</span>
-      </a>
-      <a class="dream-card" href="work-never-catch-me.html">
-        <span class="dream-card-number">04 / DREAM</span>
-        <h3>NEVER CATCH ME</h3>
-        <p>Processingで制作した、クリックをよけ続けるキャラクターのミニゲーム。</p>
-        <span class="dream-card-link">記録を見る ↗</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- 06：プロフィール -->
+  <!-- 05：プロフィール -->
   
 <!-- ABOUT ME -->
 <section class="portfolio-section about-section" id="about">
   <div class="section-heading">
     <div>
-      <span class="eyebrow">05 / GET TO KNOW ME</span>
+      <span class="eyebrow">04 / GET TO KNOW ME</span>
       <h2>About Me<span class="blue-dot">!</span></h2>
     </div>
     <p>いろいろなアイデアを、作品に。</p>
@@ -306,6 +255,15 @@
     <p>ご覧いただき、ありがとうございます。</p>
   </section>
 
+  <!-- 作品詳細モーダル -->
+  <dialog id="project-modal" class="project-modal">
+    <button class="modal-close" aria-label="閉じる">×</button>
+    <span class="eyebrow" id="modal-type"></span>
+    <h2 id="modal-title"></h2>
+    <img id="modal-image" src="" alt="">
+    <p id="modal-description"></p>
+    <span class="modal-hint">ESC または × で閉じる</span>
+  </dialog>
 </main>
 
 
