@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ART MEMORY — Discord上で友人たちのイラストを登録・整理・検索できるデジタルアーカイブBot。">
+  <meta name="description" content="ART MEMORY — Discord上で友人たちのイラストを、ボタン操作で登録・整理・検索できるデジタルアーカイブBot。">
   <title>ART MEMORY | S. PORTFOLIO</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,6 +107,12 @@
       padding:3px 9px; border-radius:7px; background:rgba(88,101,242,.22);
       border:1px solid rgba(88,101,242,.65); font-size:11.5px;
     }
+    .discord-buttons { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+    .discord-buttons span {
+      padding:6px 12px; border-radius:6px; background:var(--art-blurple);
+      color:#fff; font-size:11.5px; font-weight:600;
+    }
+    .discord-buttons span.sub { background:#4e5058; }
     .discord-input {
       margin:14px 18px 18px; padding:12px 15px; border-radius:9px;
       background:#383a40; color:#949ba4; font-size:12.5px;
@@ -209,9 +215,10 @@
           <h1 class="art-title">ART<span>MEMORY</span></h1>
           <p class="art-tagline">みんなのイラストを、会話の中で集めて残す。</p>
           <p class="art-lead">
-            イラストを描く友人3人のグループのために制作しているDiscord Botです。
-            Botキャラクター「琴真 志乃（ことま しの）」に話しかけることで、
-            作品の登録・整理・検索ができ、流れていってしまう投稿をアーカイブとして残せます。
+            イラストを描く友人3人のグループのために制作したDiscord Botです。
+            Botキャラクター「琴真 志乃（ことま しの）」のメニューから、
+            ボタンやプルダウンで作品の登録・整理・検索ができ、流れていってしまう投稿をアーカイブとして残せます。
+            言い方を覚えなくても使える、直感的な操作を目指しました。
           </p>
           <div class="art-tech"><span>Node.js</span><span>discord.js</span><span>JSON</span><span>Supabase（移行予定）</span></div>
           <a class="art-github-button" href="https://github.com/nomashii/ART-MEMORY" target="_blank" rel="noopener">
@@ -227,20 +234,21 @@
                 <div class="discord-avatar user" aria-hidden="true">友</div>
                 <div class="discord-msg-main">
                   <span class="discord-name">友人</span><span class="discord-time">今日 21:04</span>
-                  <div class="discord-text">しの、この絵を登録して！</div>
+                  <div class="discord-text">しの、メニュー</div>
                 </div>
               </div>
               <div class="discord-msg">
                 <div class="discord-avatar" aria-hidden="true">志</div>
                 <div class="discord-msg-main">
                   <span class="discord-name">琴真 志乃<span class="bot-tag">BOT</span></span><span class="discord-time">今日 21:04</span>
-                  <div class="discord-text">登録しました。アーカイブに追加しておきますね。</div>
+                  <div class="discord-text">はい！ART MEMORYのメニューです。言い方を全部覚えなくても大丈夫ですよ！</div>
+                  <div class="discord-buttons"><span>🎨 作品を登録</span><span class="sub">🔍 作品を見る・探す</span><span class="sub">🏷️ タグ</span><span class="sub">👤 キャラクター・元ネタ</span></div>
                   <div class="discord-embed">
                     <h4>作品を登録しました</h4>
-                    <p>作者・元ネタ・キャラクターを紐づけて保存。あとから検索やランダム表示で見返せます。</p>
+                    <p>オリジナル／ファンアートを選ぶとタグが自動で付き、作者・元ネタ・キャラクターも紐づけて保存。あとから検索やランダム表示で見返せます。</p>
                     <div class="discord-artwork"><strong>ARTWORK</strong><span>ILLUSTRATION ARCHIVE</span></div>
                   </div>
-                  <div class="discord-reactions"><span>♥ 3</span><span>★ お気に入り</span></div>
+                  <div class="discord-buttons"><span>⭐ お気に入り</span><span class="sub">🏷️ タグを追加</span><span class="sub">💬 コメントする</span><span class="sub">🎲 もう一度ランダム</span></div>
                 </div>
               </div>
             </div>
@@ -252,7 +260,7 @@
       <div class="art-facts">
         <div class="art-fact"><span>TYPE</span><strong>個人制作 / Discord Bot</strong></div>
         <div class="art-fact"><span>ROLE</span><strong>企画・設計・実装</strong></div>
-        <div class="art-fact"><span>STATUS</span><strong>開発中</strong></div>
+        <div class="art-fact"><span>STATUS</span><strong>Bot完成 / Activity構想中</strong></div>
         <div class="art-fact"><span>CONCEPT</span><strong>友人同士のイラストアーカイブ</strong></div>
       </div>
     </section>
@@ -265,13 +273,13 @@
       <div class="art-overview">
         <div class="art-copy">
           <p>友人たちと定期的にイラストを描いてDiscordに投稿していますが、チャット形式では過去の作品がどんどん流れていき、後から見返すのが難しくなります。</p>
-          <p>そこで、投稿されたイラストを作品として登録し、作者・元ネタ・キャラクターごとに整理して検索できるBotを制作しています。操作はコマンドの暗記ではなく、Botキャラクター「琴真 志乃」に日本語で話しかける形を目指しています。</p>
-          <p>単なる保存庫ではなく、保存したイラストで遊べる機能も加えて、グループの思い出が積み重なっていく場所にしたいと考えています。</p>
+          <p>そこで、投稿されたイラストを作品として登録し、作者・元ネタ・キャラクター・タグごとに整理して検索できるBotを制作しました。当初はBotキャラクター「琴真 志乃」への日本語の呼びかけが中心でしたが、言い方が増えるほど作った本人でも忘れてしまうことに気づき、メニュー・ボタン・プルダウン・入力フォーム中心の操作へ作り直しました。</p>
+          <p>単なる保存庫ではなく、ランダム表示やお気に入り、コメントで保存したイラストを楽しめるようにし、グループの思い出が積み重なっていく場所を目指しています。</p>
         </div>
         <aside class="art-quote">
           <div class="quote-mark">“</div>
-          <h3>登録しました。アーカイブに追加しておきますね。</h3>
-          <p>志乃との会話を通じて、作品がひとつずつ記憶として残っていく。</p>
+          <h3>言い方を全部覚えなくても大丈夫ですよ！</h3>
+          <p>志乃のメニューから選ぶだけで、作品がひとつずつ記憶として残っていく。</p>
         </aside>
       </div>
     </section>
@@ -282,19 +290,19 @@
         <p>作品を登録するだけでなく、関連付けて探せるアーカイブとして設計しています。</p>
       </div>
       <div class="art-feature-grid">
-        <article class="art-feature"><div class="icon" aria-hidden="true">🖼</div><span class="number">01 / REGISTER</span><h3>作品登録</h3><p>画像付きで作品を登録し、タイトルや説明文を付けて保存。作者と登録者は分けて管理します。</p></article>
-        <article class="art-feature"><div class="icon" aria-hidden="true">🔍</div><span class="number">02 / SEARCH</span><h3>検索・一覧・詳細</h3><p>作品名で検索したり、一覧や詳細表示で見返したりできます。ランダム表示で過去作との再会も。</p></article>
-        <article class="art-feature"><div class="icon" aria-hidden="true">🎨</div><span class="number">03 / AUTHOR</span><h3>作者管理</h3><p>誰が描いた作品かを管理し、作者ごとの作品数や一覧を確認できます。</p></article>
-        <article class="art-feature"><div class="icon" aria-hidden="true">📚</div><span class="number">04 / SOURCE</span><h3>元ネタ管理</h3><p>作品の元になったシリーズを正式名称と別名で管理し、作品と関連付けられます。</p></article>
-        <article class="art-feature"><div class="icon" aria-hidden="true">👤</div><span class="number">05 / CHARACTER</span><h3>キャラクター管理</h3><p>登場キャラクターを登録し、元ネタや作品と関連付け。同名でも別人なら別々に管理します。</p></article>
-        <article class="art-feature"><div class="icon" aria-hidden="true">♥</div><span class="number">06 / REACTION</span><h3>コメント・お気に入り</h3><p>作品にコメントを残したり、お気に入り登録して後からまとめて見返したりできます。</p></article>
+        <article class="art-feature"><div class="icon" aria-hidden="true">🧭</div><span class="number">01 / MENU</span><h3>メニュー中心の直感的UI</h3><p>「しの、メニュー」からカテゴリを選ぶだけ。ボタン・プルダウン・入力フォームで全操作ができ、コマンドや言い方を覚える必要がありません。聞き取れなかったときもメニューボタン付きで案内します。</p></article>
+        <article class="art-feature"><div class="icon" aria-hidden="true">🖼</div><span class="number">02 / REGISTER</span><h3>迷わない作品登録</h3><p>画像と一緒に声をかけるだけで登録開始。オリジナル／ファンアートを選ぶとタグが自動で付き、元ネタ・キャラクター・タグ・紹介文はスキップ可能なステップで設定。確認画面で確定するまで保存されません。</p></article>
+        <article class="art-feature"><div class="icon" aria-hidden="true">🔍</div><span class="number">03 / BROWSE</span><h3>探す・見返す・遊ぶ</h3><p>一覧プルダウンから作品詳細へ。検索、作者別・元ネタ別・キャラクター別・タグ別の一覧に加え、ランダム表示で過去作と再会できます。</p></article>
+        <article class="art-feature"><div class="icon" aria-hidden="true">⭐</div><span class="number">04 / DETAIL</span><h3>作品詳細の操作ボタン</h3><p>詳細画面からお気に入り、タグ・キャラクター追加、紹介文編集、コメント投稿がそのままできます。お気に入りは押した人ごとに管理されます。</p></article>
+        <article class="art-feature"><div class="icon" aria-hidden="true">🏷️</div><span class="number">05 / ORGANIZE</span><h3>タグ・キャラクター・元ネタ管理</h3><p>自由なタグで切り口を増やし、似たタグの重複は候補提示で防止。キャラクターと元ネタは別名・同名別人にも対応し、管理メニューから名前変更や削除まで行えます。</p></article>
+        <article class="art-feature"><div class="icon" aria-hidden="true">💾</div><span class="number">06 / DATA</span><h3>データを守る仕組み</h3><p>保存は途中で落ちても壊れない方式にし、自動バックアップを世代管理。万が一データが壊れても最新バックアップから復旧し、同時操作でも変更が消えません。</p></article>
       </div>
     </section>
 
     <section class="art-section">
       <div class="art-section-head">
         <div><span class="art-eyebrow">03 / ARCHIVE</span><h2>Inside the Archive<small>アーカイブのイメージ</small></h2></div>
-        <p>登録された作品は、作者・元ネタ・キャラクターの軸でたどれるようになります。</p>
+        <p>登録された作品は、作者・元ネタ・キャラクター・タグの軸でたどれるようになります。</p>
       </div>
       <!-- スクリーンショット差し替え箇所：自分の作品やダミーデータで撮った画面に置き換える -->
       <div class="art-gallery">
@@ -307,8 +315,8 @@
           <figcaption><strong>02. 元ネタから探す</strong>同じシリーズの作品を横断してたどれます。</figcaption>
         </figure>
         <figure class="art-gallery-card">
-          <div class="art-gallery-visual v3">BY CHARACTER</div>
-          <figcaption><strong>03. キャラクターから探す</strong>推しキャラの登場作品を集めて見られます。</figcaption>
+          <div class="art-gallery-visual v3">BY TAG / CHARACTER</div>
+          <figcaption><strong>03. タグ・キャラクターから探す</strong>「集合絵」のような切り口や、推しキャラの登場作品を集めて見られます。</figcaption>
         </figure>
       </div>
       <div class="art-note">※掲載ビジュアルはデザインイメージです。実際の作品データとイラストはグループ内だけで扱い、公開していません。</div>
@@ -323,12 +331,12 @@
         <div class="art-copy">
           <p>作品・元ネタ・キャラクターは、名前ではなく一意のIDで関連付けています。名前が変わったり表記が揺れたりしても、関連が壊れないようにするためです。</p>
           <p>同じ名前のキャラクターが複数いる場合も、自動で同一人物に統合せず、元ネタ情報を提示して選べるようにしています。同名・別人の区別は、アーカイブの正確さに関わる大事なポイントです。</p>
-          <p>現在はJSONファイルでデータを保存していますが、将来的にはSupabaseへ移行し、BotとDiscord Activityが同じデータを扱える構成を目指しています。</p>
+          <p>候補選択や削除確認もボタン化し、押せる人を依頼者本人に限るなど、誤操作を防ぐ配慮を入れています。データはJSONファイルで保存し、自動バックアップと復旧の仕組みで守っています。将来的にはSupabaseへ移行し、BotとDiscord Activityが同じデータを扱える構成を目指しています。</p>
         </div>
         <aside class="art-quote">
           <div class="quote-mark">✦</div>
-          <h3>Development in Progress</h3>
-          <p>機能を小さく区切って実装し、Discord上で動作確認しながら少しずつ育てています。</p>
+          <h3>Bot Completed</h3>
+          <p>機能を小さく区切って実装し、Discord上で動作確認しながら育て、Bot部分が完成しました。次はギャラリー画面への展開です。</p>
         </aside>
       </div>
       <div class="art-tech"><span>Node.js</span><span>discord.js</span><span>JavaScript</span><span>JSON</span><span>Supabase（移行予定）</span></div>
@@ -341,7 +349,7 @@
       </div>
       <div class="art-future">
         <h3>From chat to gallery.</h3>
-        <p>今後はタグ管理や、保存したイラストで遊べる機能を追加していく予定です。最終的にはDiscord Activityとしてギャラリー画面を実装し、志乃に登録してもらった作品を、みんなで眺めて楽しめる場所にしたいと考えています。</p>
+        <p>Bot部分は完成しました。今後はSupabaseへデータを移行し、Discord Activityとしてギャラリー画面を実装する予定です。志乃に登録してもらった作品を、みんなで眺めて楽しめる場所にしたいと考えています。</p>
       </div>
       <a class="art-back" href="index.html#web">ポートフォリオの作品一覧へ戻る <span>↗</span></a>
     </section>
