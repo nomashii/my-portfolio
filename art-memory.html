@@ -220,7 +220,7 @@
             ボタンやプルダウンで作品の登録・整理・検索ができ、流れていってしまう投稿をアーカイブとして残せます。
             言い方を覚えなくても使える、直感的な操作を目指しました。
           </p>
-          <div class="art-tech"><span>Node.js</span><span>discord.js</span><span>JSON</span><span>Supabase（移行予定）</span></div>
+          <div class="art-tech"><span>Node.js</span><span>discord.js</span><span>Supabase</span><span>Cloudflare</span></div>
           <a class="art-github-button" href="https://github.com/nomashii/ART-MEMORY" target="_blank" rel="noopener">
             GitHubでコードを見る <span>↗</span>
           </a>
@@ -258,9 +258,9 @@
         </div>
       </div>
       <div class="art-facts">
-        <div class="art-fact"><span>TYPE</span><strong>個人制作 / Discord Bot</strong></div>
+        <div class="art-fact"><span>TYPE</span><strong>個人制作 / Discord Bot・Activity</strong></div>
         <div class="art-fact"><span>ROLE</span><strong>企画・設計・実装</strong></div>
-        <div class="art-fact"><span>STATUS</span><strong>Bot完成 / Activity構想中</strong></div>
+        <div class="art-fact"><span>STATUS</span><strong>Bot・Activity完成</strong></div>
         <div class="art-fact"><span>CONCEPT</span><strong>友人同士のイラストアーカイブ</strong></div>
       </div>
     </section>
@@ -295,7 +295,7 @@
         <article class="art-feature"><div class="icon" aria-hidden="true">🔍</div><span class="number">03 / BROWSE</span><h3>探す・見返す・遊ぶ</h3><p>一覧プルダウンから作品詳細へ。検索、作者別・元ネタ別・キャラクター別・タグ別の一覧に加え、ランダム表示で過去作と再会できます。</p></article>
         <article class="art-feature"><div class="icon" aria-hidden="true">⭐</div><span class="number">04 / DETAIL</span><h3>作品詳細の操作ボタン</h3><p>詳細画面からお気に入り、タグ・キャラクター追加、紹介文編集、コメント投稿がそのままできます。お気に入りは押した人ごとに管理されます。</p></article>
         <article class="art-feature"><div class="icon" aria-hidden="true">🏷️</div><span class="number">05 / ORGANIZE</span><h3>タグ・キャラクター・元ネタ管理</h3><p>自由なタグで切り口を増やし、似たタグの重複は候補提示で防止。キャラクターと元ネタは別名・同名別人にも対応し、管理メニューから名前変更や削除まで行えます。</p></article>
-        <article class="art-feature"><div class="icon" aria-hidden="true">💾</div><span class="number">06 / DATA</span><h3>データを守る仕組み</h3><p>保存は途中で落ちても壊れない方式にし、自動バックアップを世代管理。万が一データが壊れても最新バックアップから復旧し、同時操作でも変更が消えません。</p></article>
+        <article class="art-feature"><div class="icon" aria-hidden="true">💾</div><span class="number">06 / DATA</span><h3>データを守る仕組み</h3><p>BotとActivityが同じデータを扱えるようSupabaseへ移行。実データと画像はグループだけが使える形で守り、公開するのはコードのみです。</p></article>
       </div>
     </section>
 
@@ -331,25 +331,25 @@
         <div class="art-copy">
           <p>作品・元ネタ・キャラクターは、名前ではなく一意のIDで関連付けています。名前が変わったり表記が揺れたりしても、関連が壊れないようにするためです。</p>
           <p>同じ名前のキャラクターが複数いる場合も、自動で同一人物に統合せず、元ネタ情報を提示して選べるようにしています。同名・別人の区別は、アーカイブの正確さに関わる大事なポイントです。</p>
-          <p>候補選択や削除確認もボタン化し、押せる人を依頼者本人に限るなど、誤操作を防ぐ配慮を入れています。データはJSONファイルで保存し、自動バックアップと復旧の仕組みで守っています。将来的にはSupabaseへ移行し、BotとDiscord Activityが同じデータを扱える構成を目指しています。</p>
+          <p>候補選択や削除確認もボタン化し、押せる人を依頼者本人に限るなど、誤操作を防ぐ配慮を入れています。データはSupabaseへ移行し、BotとDiscord Activityが同じアーカイブを扱える構成になりました。Activityでは和風のギャラリーで絞り込み・検索・お気に入りができ、今日の一枚やお題ルーレット、ジグソーパズルなど、保存した作品で遊ぶ機能も入れています。</p>
         </div>
         <aside class="art-quote">
           <div class="quote-mark">✦</div>
-          <h3>Bot Completed</h3>
-          <p>機能を小さく区切って実装し、Discord上で動作確認しながら育て、Bot部分が完成しました。次はギャラリー画面への展開です。</p>
+          <h3>Bot &amp; Activity Completed</h3>
+          <p>機能を小さく区切って実装し、Discord上で動作確認しながら育て、Botとギャラリー画面の両方が完成しました。</p>
         </aside>
       </div>
-      <div class="art-tech"><span>Node.js</span><span>discord.js</span><span>JavaScript</span><span>JSON</span><span>Supabase（移行予定）</span></div>
+      <div class="art-tech"><span>Node.js</span><span>discord.js</span><span>JavaScript</span><span>Supabase</span><span>Cloudflare</span></div>
     </section>
 
     <section class="art-section">
       <div class="art-section-head">
-        <div><span class="art-eyebrow">05 / FUTURE</span><h2>To Be Continued<small>これからの展望</small></h2></div>
-        <p>会話で集めて、画面で楽しむ。Discordの中で完結するアーカイブへ。</p>
+        <div><span class="art-eyebrow">05 / NOW</span><h2>From Chat to Gallery<small>会話からギャラリーへ</small></h2></div>
+        <p>会話で集めて、画面で楽しむ。Discordの中で完結するアーカイブになりました。</p>
       </div>
       <div class="art-future">
-        <h3>From chat to gallery.</h3>
-        <p>Bot部分は完成しました。今後はSupabaseへデータを移行し、Discord Activityとしてギャラリー画面を実装する予定です。志乃に登録してもらった作品を、みんなで眺めて楽しめる場所にしたいと考えています。</p>
+        <h3>Remember the work, and the person.</h3>
+        <p>志乃に登録してもらった作品を、Activityのギャラリーで眺め、検索し、遊びながら見返せます。作品だけでなく、その作品を作った人のことも忘れない場所として、これからもアーカイブと一緒に育てていきます。</p>
       </div>
       <a class="art-back" href="index.html#web">ポートフォリオの作品一覧へ戻る <span>↗</span></a>
     </section>
