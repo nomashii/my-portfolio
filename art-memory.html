@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ART MEMORY — Discord上で友人たちのイラストを、ボタン操作で登録・整理・検索できるデジタルアーカイブBot。">
+  <meta name="description" content="ART MEMORY — Discord上で友人たちのイラストを登録・整理・検索し、ギャラリーで遊べるBot・Activity。AI会話と「志乃の一言」も備えています。">
   <title>ART MEMORY | S. PORTFOLIO</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -220,7 +220,7 @@
             ボタンやプルダウンで作品の登録・整理・検索ができ、流れていってしまう投稿をアーカイブとして残せます。
             言い方を覚えなくても使える、直感的な操作を目指しました。
           </p>
-          <div class="art-tech"><span>Node.js</span><span>discord.js</span><span>Supabase</span><span>Cloudflare</span></div>
+          <div class="art-tech"><span>Node.js</span><span>discord.js</span><span>Supabase</span><span>Cloudflare</span><span>AI</span></div>
           <a class="art-github-button" href="https://github.com/nomashii/ART-MEMORY" target="_blank" rel="noopener">
             GitHubでコードを見る <span>↗</span>
           </a>
@@ -274,7 +274,7 @@
         <div class="art-copy">
           <p>友人たちと定期的にイラストを描いてDiscordに投稿していますが、チャット形式では過去の作品がどんどん流れていき、後から見返すのが難しくなります。</p>
           <p>そこで、投稿されたイラストを作品として登録し、作者・元ネタ・キャラクター・タグごとに整理して検索できるBotを制作しました。当初はBotキャラクター「琴真 志乃」への日本語の呼びかけが中心でしたが、言い方が増えるほど作った本人でも忘れてしまうことに気づき、メニュー・ボタン・プルダウン・入力フォーム中心の操作へ作り直しました。</p>
-          <p>単なる保存庫ではなく、ランダム表示やお気に入り、コメントで保存したイラストを楽しめるようにし、グループの思い出が積み重なっていく場所を目指しています。</p>
+          <p>単なる保存庫ではなく、ランダム表示やお気に入り、コメント、様々な遊びで保存したイラストを楽しめるようにし、グループの思い出が積み重なっていく場所を目指しています。志乃とは自然な呼びかけでAI会話もでき、作品には「志乃の一言」も添えられます。</p>
         </div>
         <aside class="art-quote">
           <div class="quote-mark">“</div>
@@ -296,6 +296,8 @@
         <article class="art-feature"><div class="icon" aria-hidden="true">⭐</div><span class="number">04 / DETAIL</span><h3>作品詳細の操作ボタン</h3><p>詳細画面からお気に入り、タグ・キャラクター追加、紹介文編集、コメント投稿がそのままできます。お気に入りは押した人ごとに管理されます。</p></article>
         <article class="art-feature"><div class="icon" aria-hidden="true">🏷️</div><span class="number">05 / ORGANIZE</span><h3>タグ・キャラクター・元ネタ管理</h3><p>自由なタグで切り口を増やし、似たタグの重複は候補提示で防止。キャラクターと元ネタは別名・同名別人にも対応し、管理メニューから名前変更や削除まで行えます。</p></article>
         <article class="art-feature"><div class="icon" aria-hidden="true">💾</div><span class="number">06 / DATA</span><h3>データを守る仕組み</h3><p>BotとActivityが同じデータを扱えるようSupabaseへ移行。実データと画像はグループだけが使える形で守り、公開するのはコードのみです。</p></article>
+        <article class="art-feature"><div class="icon" aria-hidden="true">🎲</div><span class="number">07 / PLAY</span><h3>保存した作品で遊ぶ</h3><p>今日の一枚、お題ルーレット、線画交換、ジグソーパズル、神経衰弱、スポイトクイズ、絵しりとりなど、集まる時間が合わなくても遊べる機能をActivityに入れています。</p></article>
+        <article class="art-feature"><div class="icon" aria-hidden="true">🌸</div><span class="number">08 / AI</span><h3>志乃とのAI会話と一言</h3><p>文頭で名前を呼んだときだけ反応するAI会話と、登録した作品への「志乃の一言」。無料枠が切れても従来のメニュー操作に戻る形で、操作の土台はAIに依存しません。</p></article>
       </div>
     </section>
 
@@ -331,7 +333,7 @@
         <div class="art-copy">
           <p>作品・元ネタ・キャラクターは、名前ではなく一意のIDで関連付けています。名前が変わったり表記が揺れたりしても、関連が壊れないようにするためです。</p>
           <p>同じ名前のキャラクターが複数いる場合も、自動で同一人物に統合せず、元ネタ情報を提示して選べるようにしています。同名・別人の区別は、アーカイブの正確さに関わる大事なポイントです。</p>
-          <p>候補選択や削除確認もボタン化し、押せる人を依頼者本人に限るなど、誤操作を防ぐ配慮を入れています。データはSupabaseへ移行し、BotとDiscord Activityが同じアーカイブを扱える構成になりました。Activityでは和風のギャラリーで絞り込み・検索・お気に入りができ、今日の一枚やお題ルーレット、ジグソーパズルなど、保存した作品で遊ぶ機能も入れています。</p>
+          <p>候補選択や削除確認もボタン化し、押せる人を依頼者本人に限るなど、誤操作を防ぐ配慮を入れています。データはSupabaseへ移行し、BotとDiscord Activityが同じアーカイブを扱える構成になりました。Activityでは和風のギャラリーで絞り込み・検索・お気に入りができ、今日の一枚やお題ルーレット、ジグソーパズルなど、保存した作品で遊ぶ機能も入れています。AIは操作の土台ではなく、志乃らしさを深める追加要素として上乗せし、止まっても従来方式で使い続けられるようにしました。</p>
         </div>
         <aside class="art-quote">
           <div class="quote-mark">✦</div>
@@ -349,7 +351,7 @@
       </div>
       <div class="art-future">
         <h3>Remember the work, and the person.</h3>
-        <p>志乃に登録してもらった作品を、Activityのギャラリーで眺め、検索し、遊びながら見返せます。作品だけでなく、その作品を作った人のことも忘れない場所として、これからもアーカイブと一緒に育てていきます。</p>
+        <p>志乃に登録してもらった作品を、Activityのギャラリーで眺め、検索し、遊びながら見返せます。志乃と話し、作品への一言を受け取りながら、作品だけでなく作った人のことも忘れない場所として、これからもアーカイブと一緒に育てていきます。</p>
       </div>
       <a class="art-back" href="index.html#web">ポートフォリオの作品一覧へ戻る <span>↗</span></a>
     </section>
