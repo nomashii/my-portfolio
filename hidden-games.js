@@ -6,7 +6,10 @@
 // Exceptions: bubbles (dream remnants) uses the small in-page orb marked
 // data-bubble-game and plays across the whole page; runner (game archive)
 // puts its pixel hero at the very bottom of the page (data-runner-game) and,
-// when tapped, the road stretches out and the game starts in place.
+// when tapped, the road stretches out and the game starts in place;
+// projection (projection mapping) uses the room light switch near the title
+// (data-light-switch): flipping it turns the lights off with a flicker and
+// starts the light-spot mode, and closing turns the lights back on.
 (function () {
   "use strict";
   var script = document.currentScript;
@@ -46,7 +49,10 @@
     ".hg-tile.selected{outline:4px solid #ff6699;outline-offset:-4px}",
     ".hg-dark{position:fixed;inset:0;z-index:5000;cursor:none;touch-action:none}",
     ".hg-dark-hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:5001;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:12px;pointer-events:none;white-space:nowrap}",
-    ".hg-dark-close{position:fixed;top:16px;right:16px;z-index:5002;width:44px;height:44px;border:2px solid #fff;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;font-size:18px;box-shadow:0 0 18px rgba(255,240,180,.9)}",
+    ".hg-flicker{position:fixed;inset:0;z-index:4999;background:#050514;pointer-events:none;animation:hg-flicker .45s steps(1,end) forwards}",
+    "@keyframes hg-flicker{0%{opacity:0}18%{opacity:.85}32%{opacity:.15}48%{opacity:.92}62%{opacity:.35}100%{opacity:1}}",
+    ".hg-dark-close{position:fixed;top:16px;right:16px;z-index:5002;width:46px;height:72px;border:1px solid rgba(255,255,255,.5);border-radius:9px;background:linear-gradient(160deg,#f4f1e8,#cfc9ba);cursor:pointer;box-shadow:0 0 22px rgba(255,240,180,.95)}",
+    ".hg-dark-switch-toggle{position:absolute;left:50%;top:24px;width:24px;height:34px;border-radius:5px;transform:translateX(-50%);background:linear-gradient(180deg,#b9b2a1,#e7e1d2 45%,#fffdf6);box-shadow:0 4px 7px rgba(0,0,0,.35)}",
     ".hg-bubble-full{position:fixed;inset:0;z-index:5000;overflow:hidden;background:rgba(23,21,54,.16);touch-action:none}",
     ".hg-bubble-hud{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:2;max-width:min(92vw,520px);padding:12px 22px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(35,30,70,.55);backdrop-filter:blur(8px);color:#fff8ff;text-align:center;pointer-events:none;box-sizing:border-box}",
     ".hg-bubble-hud p{margin:4px 0 0;font-size:13px;line-height:1.7}",
@@ -79,9 +85,10 @@
   // 夢の跡地では、ページ内の小さなシャボンそのものが入口になる。
   var gameOrb = game === "bubbles" ? document.querySelector("[data-bubble-game]") : null;
   var runnerStrip = game === "runner" ? document.querySelector("[data-runner-game]") : null;
+  var lightSwitch = game === "projection" ? document.querySelector("[data-light-switch]") : null;
   var invite = null;
   var inviteButton = null;
-  if (!gameOrb && !runnerStrip) {
+  if (!gameOrb && !runnerStrip && !lightSwitch) {
     invite = document.createElement("section");
     invite.className = "hg-invite";
     invite.innerHTML =
@@ -91,17 +98,17 @@
     document.body.appendChild(invite);
     inviteButton = invite.querySelector("button");
   }
-  var triggerButton = gameOrb || inviteButton;
+  var triggerButton = gameOrb || lightSwitch || inviteButton;
 
   var cleanup = null;
   function closeAll() {
     if (cleanup) { cleanup(); cleanup = null; }
-    document.querySelectorAll(".hg-overlay,.hg-dark,.hg-dark-hint,.hg-dark-close,.hg-bubble-full").forEach(function (el) { el.remove(); });
+    document.querySelectorAll(".hg-overlay,.hg-dark,.hg-dark-hint,.hg-dark-close,.hg-flicker,.hg-bubble-full").forEach(function (el) { el.remove(); });
     if (invite) invite.style.display = "";
     if (triggerButton) triggerButton.focus();
   }
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && (cleanup || document.querySelector(".hg-overlay,.hg-dark,.hg-bubble-full"))) closeAll();
+    if (e.key === "Escape" && (cleanup || document.querySelector(".hg-overlay,.hg-dark,.hg-flicker,.hg-bubble-full"))) closeAll();
   });
 
   function openPanel(title, bodyHtml) {
@@ -417,33 +424,56 @@
 
   /* ---------- 4. Projection light (projection mapping) ---------- */
   function openProjection() {
+    if (document.querySelector(".hg-dark,.hg-flicker")) return;
     if (invite) invite.style.display = "none";
-    var dark = document.createElement("div");
-    dark.className = "hg-dark";
-    dark.setAttribute("aria-label", "光当てモード。ポインターを動かすと、その部分だけ画面が見えます。");
-    var hint = document.createElement("div");
-    hint.className = "hg-dark-hint";
-    hint.textContent = "光を当てて探してみてください（Escで終了）";
-    var close = document.createElement("button");
-    close.type = "button";
-    close.className = "hg-dark-close";
-    close.setAttribute("aria-label", "光当てモードを閉じる");
-    close.textContent = "×";
-    close.addEventListener("click", closeAll);
-    function move(x, y) {
-      dark.style.background =
-        "radial-gradient(circle 150px at " + x + "px " + y + "px," +
-        "rgba(5,5,20,0) 0%,rgba(5,5,20,.25) 55%,rgba(5,5,20,.97) 100%)";
+    // まずスイッチが下がって、蛍光灯みたいにちらついてから真っ暗になる。
+    if (lightSwitch) {
+      lightSwitch.classList.add("is-off");
+      lightSwitch.setAttribute("aria-pressed", "true");
+      lightSwitch.setAttribute("aria-label", "部屋の電気を点ける");
     }
-    move(window.innerWidth / 2, window.innerHeight / 2);
-    function onMove(e) { move(e.clientX, e.clientY); }
-    dark.addEventListener("pointermove", onMove);
-    dark.addEventListener("pointerdown", onMove);
-    document.body.appendChild(dark);
-    document.body.appendChild(hint);
-    document.body.appendChild(close);
-    close.focus();
-    cleanup = function () { /* elements removed by closeAll */ };
+    var flicker = document.createElement("div");
+    flicker.className = "hg-flicker";
+    flicker.setAttribute("aria-hidden", "true");
+    document.body.appendChild(flicker);
+    var timer = setTimeout(function () {
+      flicker.remove();
+      var dark = document.createElement("div");
+      dark.className = "hg-dark";
+      dark.setAttribute("aria-label", "光当てモード。ポインターを動かすと、その部分だけ画面が見えます。");
+      var hint = document.createElement("div");
+      hint.className = "hg-dark-hint";
+      hint.textContent = "電気を消しました。光を当てて探してみてください（Escで点灯）";
+      var close = document.createElement("button");
+      close.type = "button";
+      close.className = "hg-dark-close";
+      close.setAttribute("aria-label", "電気を点けて光当てモードを閉じる");
+      close.innerHTML = '<span class="hg-dark-switch-toggle" aria-hidden="true"></span>';
+      close.addEventListener("click", closeAll);
+      function move(x, y) {
+        dark.style.background =
+          "radial-gradient(circle 150px at " + x + "px " + y + "px," +
+          "rgba(5,5,20,0) 0%,rgba(5,5,20,.25) 55%,rgba(5,5,20,.97) 100%)";
+      }
+      move(window.innerWidth / 2, window.innerHeight / 2);
+      function onMove(e) { move(e.clientX, e.clientY); }
+      dark.addEventListener("pointermove", onMove);
+      dark.addEventListener("pointerdown", onMove);
+      document.body.appendChild(dark);
+      document.body.appendChild(hint);
+      document.body.appendChild(close);
+      close.focus();
+    }, 450);
+    cleanup = function () {
+      // ちらついている途中で閉じられても、電気は点いた状態に戻す。
+      clearTimeout(timer);
+      flicker.remove();
+      if (lightSwitch) {
+        lightSwitch.classList.remove("is-off");
+        lightSwitch.setAttribute("aria-pressed", "false");
+        lightSwitch.setAttribute("aria-label", "部屋の電気を消す");
+      }
+    };
   }
 
   /* ---------- 5. Bubble popping (dream remnants, whole page) ---------- */
