@@ -276,6 +276,19 @@
       animation-delay: -1s;
     }
 
+    /* 5つの作品シャボンから少し離れた、小さな隠しシャボン */
+    .orb-game {
+      width: 58px;
+      height: 58px;
+      left: 3%;
+      bottom: 4%;
+      padding: 0;
+      font-family: inherit;
+      font-size: 18px;
+      letter-spacing: 0;
+      animation-delay: -5s;
+    }
+
     /* 詳細表示 */
     .modal {
       position: fixed;
@@ -389,6 +402,14 @@
         right: 8%;
         bottom: 8%;
       }
+
+      .orb-game {
+        width: 50px;
+        height: 50px;
+        left: 4%;
+        bottom: 2%;
+        font-size: 16px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -454,6 +475,8 @@
           <span class="orb-work">？？？</span>
         </button>
 
+        <button type="button" class="orb orb-game" data-bubble-game aria-label="小さな泡に触れる">泡</button>
+
       </section>
     </main>
 
@@ -499,7 +522,7 @@
     const modalTitle = document.getElementById("modal-title");
     const closeButton = document.getElementById("close-modal");
 
-    document.querySelectorAll(".orb").forEach(orb => {
+    document.querySelectorAll(".orb:not(.orb-game)").forEach(orb => {
       orb.addEventListener("click", () => {
         modalTitle.textContent = orb.dataset.name;
         modal.classList.add("open");

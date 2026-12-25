@@ -3,6 +3,8 @@
 // Games: runner / omikuji / puzzle / projection / bubbles
 // The invite button follows the ColorinPallet paint easter egg:
 // a small tab peeking from the bottom-right corner with a "TOUCH ME!" bubble.
+// Exception: bubbles (dream remnants) uses the small in-page orb marked
+// data-bubble-game as its entrance and plays across the whole page.
 (function () {
   "use strict";
   var script = document.currentScript;
@@ -43,36 +45,50 @@
     ".hg-dark{position:fixed;inset:0;z-index:5000;cursor:none;touch-action:none}",
     ".hg-dark-hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:5001;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:12px;pointer-events:none;white-space:nowrap}",
     ".hg-dark-close{position:fixed;top:16px;right:16px;z-index:5002;width:44px;height:44px;border:2px solid #fff;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;font-size:18px;box-shadow:0 0 18px rgba(255,240,180,.9)}",
-    ".hg-bubble-field{position:relative;width:100%;height:min(52vh,420px);margin:12px auto 4px;border:2px solid #29264a;border-radius:12px;background:linear-gradient(#dff2ff,#f3fbff);overflow:hidden;touch-action:none}",
-    ".hg-bubble{position:absolute;border:2px solid rgba(90,160,220,.75);border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(170,220,255,.28) 55%,rgba(140,200,255,.45));cursor:pointer;padding:0}"
+    ".hg-bubble-full{position:fixed;inset:0;z-index:5000;overflow:hidden;background:rgba(23,21,54,.16);touch-action:none}",
+    ".hg-bubble-hud{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:2;max-width:min(92vw,520px);padding:12px 22px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(35,30,70,.55);backdrop-filter:blur(8px);color:#fff8ff;text-align:center;pointer-events:none;box-sizing:border-box}",
+    ".hg-bubble-hud p{margin:4px 0 0;font-size:13px;line-height:1.7}",
+    ".hg-bubble-hud .hg-btn{pointer-events:auto;margin-top:8px}",
+    ".hg-bubble-hud [hidden]{display:none!important}",
+    ".hg-bubble-close{position:absolute;top:16px;right:16px;z-index:3;width:44px;height:44px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(35,30,70,.5);color:#fff;cursor:pointer;font-size:18px;box-shadow:0 0 18px rgba(255,220,255,.55)}",
+    ".hg-bubble{position:absolute;z-index:1;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:radial-gradient(circle at 32% 25%,rgba(255,255,255,.9),transparent 14%),radial-gradient(circle at 35% 30%,rgba(255,221,249,.5),transparent 45%),radial-gradient(circle at 65% 75%,rgba(135,139,220,.55),transparent 60%),rgba(202,178,232,.2);box-shadow:inset -8px -10px 22px rgba(50,43,100,.25),inset 4px 4px 16px rgba(255,255,255,.25),0 0 26px rgba(220,190,255,.3);cursor:pointer;padding:0;touch-action:none}",
+    ".hg-pop{position:absolute;z-index:2;color:#fff;font-weight:700;pointer-events:none;text-shadow:0 0 10px rgba(255,220,255,.9);animation:hg-pop .5s ease-out forwards}",
+    "@keyframes hg-pop{to{transform:translateY(-26px);opacity:0}}"
   ].join("\n");
 
   var style = document.createElement("style");
   style.textContent = css;
   document.head.appendChild(style);
 
-  var invite = document.createElement("section");
-  invite.className = "hg-invite";
-  invite.innerHTML =
-    '<button type="button" class="hg-invite-button" aria-label="' + GAMES[game].label + '">' +
-    '<span aria-hidden="true">' + GAMES[game].icon + "</span>" +
-    '<span class="hg-invite-message">TOUCH ME!</span></button>';
-  document.body.appendChild(invite);
-  var inviteButton = invite.querySelector("button");
+  // 夢の跡地では、ページ内の小さなシャボンそのものが入口になる。
+  var gameOrb = game === "bubbles" ? document.querySelector("[data-bubble-game]") : null;
+  var invite = null;
+  var inviteButton = null;
+  if (!gameOrb) {
+    invite = document.createElement("section");
+    invite.className = "hg-invite";
+    invite.innerHTML =
+      '<button type="button" class="hg-invite-button" aria-label="' + GAMES[game].label + '">' +
+      '<span aria-hidden="true">' + GAMES[game].icon + "</span>" +
+      '<span class="hg-invite-message">TOUCH ME!</span></button>';
+    document.body.appendChild(invite);
+    inviteButton = invite.querySelector("button");
+  }
+  var triggerButton = gameOrb || inviteButton;
 
   var cleanup = null;
   function closeAll() {
     if (cleanup) { cleanup(); cleanup = null; }
-    document.querySelectorAll(".hg-overlay,.hg-dark,.hg-dark-hint,.hg-dark-close").forEach(function (el) { el.remove(); });
-    invite.style.display = "";
-    inviteButton.focus();
+    document.querySelectorAll(".hg-overlay,.hg-dark,.hg-dark-hint,.hg-dark-close,.hg-bubble-full").forEach(function (el) { el.remove(); });
+    if (invite) invite.style.display = "";
+    if (triggerButton) triggerButton.focus();
   }
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && (cleanup || document.querySelector(".hg-overlay,.hg-dark"))) closeAll();
+    if (e.key === "Escape" && (cleanup || document.querySelector(".hg-overlay,.hg-dark,.hg-bubble-full"))) closeAll();
   });
 
   function openPanel(title, bodyHtml) {
-    invite.style.display = "none";
+    if (invite) invite.style.display = "none";
     var overlay = document.createElement("div");
     overlay.className = "hg-overlay";
     overlay.innerHTML =
@@ -257,7 +273,7 @@
 
   /* ---------- 4. Projection light (projection mapping) ---------- */
   function openProjection() {
-    invite.style.display = "none";
+    if (invite) invite.style.display = "none";
     var dark = document.createElement("div");
     dark.className = "hg-dark";
     dark.setAttribute("aria-label", "光当てモード。ポインターを動かすと、その部分だけ画面が見えます。");
@@ -286,78 +302,112 @@
     cleanup = function () { /* elements removed by closeAll */ };
   }
 
-  /* ---------- 5. Bubble popping (dream remnants) ---------- */
+  /* ---------- 5. Bubble popping (dream remnants, whole page) ---------- */
   function openBubbles() {
-    var panel = openPanel("シャボン玉割り",
-      "<p>30秒のあいだに、シャボン玉をできるだけたくさん割ってみましょう。</p>" +
+    if (document.querySelector(".hg-bubble-full")) return;
+    // 別パネルは開かず、夢の跡地のページ全体をそのまま遊び場にする。
+    var field = document.createElement("div");
+    field.className = "hg-bubble-full";
+    field.setAttribute("role", "dialog");
+    field.setAttribute("aria-label", "シャボン玉割り。30秒のあいだに、浮かんでくるシャボン玉を割ってみましょう。");
+    field.innerHTML =
+      '<div class="hg-bubble-hud">' +
       '<div class="hg-score">のこり <span data-time>30</span>秒　割った数 <span data-score>0</span></div>' +
-      '<div class="hg-bubble-field" data-field></div>' +
-      '<p data-msg aria-live="polite"></p>' +
-      '<button type="button" class="hg-btn" data-start>スタート</button>');
-    var field = panel.querySelector("[data-field]");
-    var timeEl = panel.querySelector("[data-time]");
-    var scoreEl = panel.querySelector("[data-score]");
-    var msg = panel.querySelector("[data-msg]");
-    var startBtn = panel.querySelector("[data-start]");
-    var timers = [], raf = 0, playing = false, score = 0;
+      '<p data-msg aria-live="polite">シャボン玉を割ってみましょう</p>' +
+      '<button type="button" class="hg-btn" data-restart hidden>もう一度</button>' +
+      "</div>" +
+      '<button type="button" class="hg-bubble-close" aria-label="シャボン玉ゲームを閉じる">×</button>';
+    document.body.appendChild(field);
+
+    var timeEl = field.querySelector("[data-time]");
+    var scoreEl = field.querySelector("[data-score]");
+    var msg = field.querySelector("[data-msg]");
+    var restartBtn = field.querySelector("[data-restart]");
+    var closeBtn = field.querySelector(".hg-bubble-close");
+    var timers = [], playing = false, score = 0;
+    var prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     function clearTimers() {
-      timers.forEach(clearInterval); timers = [];
-      cancelAnimationFrame(raf);
+      timers.forEach(clearInterval);
+      timers = [];
+    }
+    function clearBubbles() {
+      field.querySelectorAll(".hg-bubble,.hg-pop").forEach(function (el) { el.remove(); });
     }
     function spawn() {
       if (!playing) return;
-      var size = 34 + Math.random() * 52;
+      if (field.querySelectorAll(".hg-bubble").length >= 70) return;
+      var size = 36 + Math.random() * 56;
       var bubble = document.createElement("button");
       bubble.type = "button";
       bubble.className = "hg-bubble";
       bubble.setAttribute("aria-label", "シャボン玉");
       bubble.style.width = size + "px";
       bubble.style.height = size + "px";
-      bubble.style.left = Math.random() * Math.max(10, field.clientWidth - size) + "px";
-      bubble.style.top = field.clientHeight + "px";
+      bubble.style.left = Math.random() * Math.max(10, window.innerWidth - size) + "px";
+      bubble.style.top = window.innerHeight + 10 + "px";
       field.appendChild(bubble);
-      var speed = 0.7 + Math.random() * 1.3;
+      var speed = 1 + Math.random() * 1.7;
       var drift = Math.random() * Math.PI * 2;
       var baseLeft = parseFloat(bubble.style.left);
       function rise() {
         if (!bubble.isConnected) return;
         var top = parseFloat(bubble.style.top) - speed;
         bubble.style.top = top + "px";
-        bubble.style.left = baseLeft + Math.sin(drift += 0.03) * 12 + "px";
-        if (top < -size) { bubble.remove(); return; }
+        bubble.style.left = baseLeft + Math.sin(drift += 0.03) * 14 + "px";
+        if (top < -size - 10) { bubble.remove(); return; }
         requestAnimationFrame(rise);
       }
       requestAnimationFrame(rise);
       bubble.addEventListener("pointerdown", function () {
         if (!playing) return;
-        score++; scoreEl.textContent = String(score);
+        score++;
+        scoreEl.textContent = String(score);
+        var pop = document.createElement("span");
+        pop.className = "hg-pop";
+        pop.textContent = "+1";
+        pop.style.left = bubble.style.left;
+        pop.style.top = bubble.style.top;
+        field.appendChild(pop);
+        setTimeout(function () { pop.remove(); }, 550);
         bubble.remove();
       });
     }
     function start() {
       clearTimers();
-      field.innerHTML = "";
-      score = 0; scoreEl.textContent = "0";
-      var remain = 30; timeEl.textContent = "30";
-      msg.textContent = "";
+      clearBubbles();
+      score = 0;
+      scoreEl.textContent = "0";
+      var remain = 30;
+      timeEl.textContent = "30";
+      msg.textContent = "シャボン玉を割ってみましょう";
+      restartBtn.hidden = true;
       playing = true;
-      startBtn.disabled = true;
-      spawn();
-      timers.push(setInterval(spawn, 650));
+      for (var i = 0; i < 14; i++) spawn();
+      timers.push(setInterval(spawn, 300));
       timers.push(setInterval(function () {
-        remain--; timeEl.textContent = String(Math.max(0, remain));
+        remain--;
+        timeEl.textContent = String(Math.max(0, remain));
         if (remain <= 0) {
           playing = false;
           clearTimers();
-          field.innerHTML = "";
-          msg.textContent = "おしまい。 " + score + "個割れました。夢の欠片、集まりましたね。";
-          startBtn.disabled = false;
-          startBtn.textContent = "もう一度";
+          clearBubbles();
+          msg.textContent = "おしまい。" + score + "個割れました。夢の欠片、集まりましたね。";
+          restartBtn.hidden = false;
+          restartBtn.focus();
         }
       }, 1000));
     }
-    startBtn.addEventListener("click", start);
-    cleanup = function () { playing = false; clearTimers(); };
+    restartBtn.addEventListener("click", start);
+    closeBtn.addEventListener("click", closeAll);
+    cleanup = function () {
+      playing = false;
+      clearTimers();
+      document.body.style.overflow = prevOverflow;
+    };
+    start();
+    closeBtn.focus();
   }
 
   var openers = {
@@ -367,5 +417,5 @@
     projection: openProjection,
     bubbles: openBubbles
   };
-  inviteButton.addEventListener("click", openers[game]);
+  triggerButton.addEventListener("click", openers[game]);
 })();
