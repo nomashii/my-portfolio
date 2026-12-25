@@ -3,8 +3,10 @@
 // Games: runner / omikuji / puzzle / projection / bubbles
 // The invite button follows the ColorinPallet paint easter egg:
 // a small tab peeking from the bottom-right corner with a "TOUCH ME!" bubble.
-// Exception: bubbles (dream remnants) uses the small in-page orb marked
-// data-bubble-game as its entrance and plays across the whole page.
+// Exceptions: bubbles (dream remnants) uses the small in-page orb marked
+// data-bubble-game and plays across the whole page; runner (game archive)
+// puts its pixel hero at the very bottom of the page (data-runner-game) and,
+// when tapped, the road stretches out and the game starts in place.
 (function () {
   "use strict";
   var script = document.currentScript;
@@ -53,7 +55,21 @@
     ".hg-bubble-close{position:absolute;top:16px;right:16px;z-index:3;width:44px;height:44px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(35,30,70,.5);color:#fff;cursor:pointer;font-size:18px;box-shadow:0 0 18px rgba(255,220,255,.55)}",
     ".hg-bubble{position:absolute;z-index:1;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:radial-gradient(circle at 32% 25%,rgba(255,255,255,.9),transparent 14%),radial-gradient(circle at 35% 30%,rgba(255,221,249,.5),transparent 45%),radial-gradient(circle at 65% 75%,rgba(135,139,220,.55),transparent 60%),rgba(202,178,232,.2);box-shadow:inset -8px -10px 22px rgba(50,43,100,.25),inset 4px 4px 16px rgba(255,255,255,.25),0 0 26px rgba(220,190,255,.3);cursor:pointer;padding:0;touch-action:none}",
     ".hg-pop{position:absolute;z-index:2;color:#fff;font-weight:700;pointer-events:none;text-shadow:0 0 10px rgba(255,220,255,.9);animation:hg-pop .5s ease-out forwards}",
-    "@keyframes hg-pop{to{transform:translateY(-26px);opacity:0}}"
+    "@keyframes hg-pop{to{transform:translateY(-26px);opacity:0}}",
+    ".hg-runner-strip{position:relative;height:104px;background:#302d26;overflow:hidden;transition:height .6s ease}",
+    ".hg-runner-strip.hg-runner-open{height:330px}",
+    ".hg-runner-road{position:absolute;left:9%;bottom:20px;width:130px;height:5px;border-radius:3px;background:repeating-linear-gradient(90deg,#d8cfbf 0 14px,transparent 14px 24px);transition:width .65s ease,left .65s ease}",
+    ".hg-runner-strip.hg-runner-open .hg-runner-road{left:2%;width:96%}",
+    ".hg-runner-char{position:absolute;left:calc(9% + 34px);bottom:25px;margin:0;padding:4px;border:0;background:transparent;cursor:pointer;transition:opacity .3s ease,transform .2s ease;animation:hg-float 2.5s ease-in-out infinite}",
+    ".hg-runner-char:hover,.hg-runner-char:focus-visible{transform:translateY(-6px)}",
+    ".hg-runner-char canvas{display:block;image-rendering:pixelated}",
+    ".hg-runner-strip.hg-runner-open .hg-runner-char{opacity:0;pointer-events:none}",
+    ".hg-runner-game{position:relative;width:min(680px,94vw);margin:0 auto;padding:14px 0 0;box-sizing:border-box;text-align:center;color:#f2ead9;animation:hg-runner-in .45s ease}",
+    "@keyframes hg-runner-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}",
+    ".hg-runner-game .hg-canvas{max-width:640px;margin-top:6px}",
+    ".hg-runner-game p{margin:6px 0;font-size:13px;color:#d8cfbf}",
+    ".hg-runner-close{position:absolute;top:10px;right:2px;width:36px;height:36px;border:2px solid #d8cfbf;border-radius:50%;background:transparent;color:#f2ead9;cursor:pointer;font-size:16px;line-height:1}",
+    "@media(max-width:520px){.hg-runner-strip.hg-runner-open{height:300px}.hg-runner-char{left:calc(6% + 24px)}.hg-runner-road{left:6%}}"
   ].join("\n");
 
   var style = document.createElement("style");
@@ -62,9 +78,10 @@
 
   // 夢の跡地では、ページ内の小さなシャボンそのものが入口になる。
   var gameOrb = game === "bubbles" ? document.querySelector("[data-bubble-game]") : null;
+  var runnerStrip = game === "runner" ? document.querySelector("[data-runner-game]") : null;
   var invite = null;
   var inviteButton = null;
-  if (!gameOrb) {
+  if (!gameOrb && !runnerStrip) {
     invite = document.createElement("section");
     invite.className = "hg-invite";
     invite.innerHTML =
@@ -188,6 +205,133 @@
       cancelAnimationFrame(raf);
       document.removeEventListener("keydown", onKey);
     };
+  }
+
+
+  /* ---------- 1b. Pixel runner in place (game archive, page bottom) ---------- */
+  function drawPixelHero(ctx, x, top, p) {
+    var rows = [
+      "..XXXX..", ".XXXXXX.", ".XWXXWX.", ".XXXXXX.",
+      "..XXXX..", ".XXXXXX.", "X.XXXX.X", "..X..X.."
+    ];
+    rows.forEach(function (row, r) {
+      for (var c = 0; c < row.length; c++) {
+        if (row[c] === ".") continue;
+        ctx.fillStyle = row[c] === "W" ? "#ffffff" : "#3b5bdb";
+        ctx.fillRect(x + c * p, top + r * p, p, p);
+      }
+    });
+  }
+  function setupRunnerStrip() {
+    runnerStrip.classList.add("hg-runner-strip");
+    runnerStrip.innerHTML =
+      '<button type="button" class="hg-runner-char" aria-label="ドット絵ランを始める">' +
+      '<canvas width="56" height="56" aria-hidden="true"></canvas></button>' +
+      '<div class="hg-runner-road" aria-hidden="true"></div>';
+    var charBtn = runnerStrip.querySelector(".hg-runner-char");
+    drawPixelHero(charBtn.querySelector("canvas").getContext("2d"), 4, 4, 6);
+    var open = false, startTimer = 0;
+
+    function startGame() {
+      if (open) return;
+      open = true;
+      // まず道が伸びて、それからゲーム画面がその場に現れる。
+      runnerStrip.classList.add("hg-runner-open");
+      runnerStrip.scrollIntoView({ behavior: "smooth", block: "end" });
+      startTimer = setTimeout(function () {
+        var area = document.createElement("div");
+        area.className = "hg-runner-game";
+        area.setAttribute("role", "dialog");
+        area.setAttribute("aria-label", "ドット絵ラン。スペースキー、クリック、タップでジャンプしてブロックを飛び越えます。");
+        area.innerHTML =
+          '<button type="button" class="hg-runner-close" aria-label="ドット絵ランを閉じる">×</button>' +
+          '<div class="hg-score">SCORE <span data-score>0</span></div>' +
+          '<canvas class="hg-canvas" width="500" height="200" tabindex="0"></canvas>' +
+          '<p data-msg aria-live="polite">ジャンプでブロックを回避！</p>';
+        runnerStrip.appendChild(area);
+        var canvas = area.querySelector("canvas");
+        var ctx = canvas.getContext("2d");
+        var scoreEl = area.querySelector("[data-score]");
+        var msg = area.querySelector("[data-msg]");
+        var raf = 0, running = false;
+        var y, vy, obstacles, frame, score, speed, ground = 168;
+        function reset() {
+          y = ground; vy = 0; obstacles = []; frame = 0; score = 0; speed = 4.2;
+          scoreEl.textContent = "0";
+        }
+        function draw() {
+          ctx.fillStyle = "#eaf4ff"; ctx.fillRect(0, 0, 500, 200);
+          ctx.fillStyle = "#bcd3f5";
+          for (var i = 0; i < 6; i++) ctx.fillRect(((i * 110 - frame * 1.2) % 560 + 560) % 560 - 30, 26 + (i % 3) * 16, 34, 8);
+          ctx.fillStyle = "#8a94b8"; ctx.fillRect(0, ground + 32, 500, 4);
+          ctx.fillStyle = "#c3cbe6";
+          for (var g = 0; g < 14; g++) ctx.fillRect(((g * 42 - frame * speed) % 540 + 540) % 540 - 20, ground + 42, 18, 4);
+          drawPixelHero(ctx, 56, y, 4);
+          obstacles.forEach(function (o) {
+            ctx.fillStyle = "#e05260";
+            ctx.fillRect(o.x, ground + 32 - o.h, o.w, o.h);
+            ctx.fillStyle = "#ffd6da";
+            ctx.fillRect(o.x + 4, ground + 38 - o.h, o.w - 8, 6);
+          });
+        }
+        function step() {
+          frame++;
+          vy += 0.75; y += vy;
+          if (y >= ground) { y = ground; vy = 0; }
+          if (frame % Math.max(52, 92 - Math.floor(score / 120)) === 0) {
+            obstacles.push({ x: 510, w: 22 + Math.random() * 14, h: 26 + Math.random() * 26 });
+          }
+          obstacles.forEach(function (o) { o.x -= speed; });
+          obstacles = obstacles.filter(function (o) { return o.x > -50; });
+          score += 1; speed += 0.0016;
+          scoreEl.textContent = String(Math.floor(score / 6));
+          var hit = obstacles.some(function (o) {
+            return o.x < 56 + 28 && o.x + o.w > 56 + 4 && y + 32 > ground + 32 - o.h + 4;
+          });
+          draw();
+          if (hit) {
+            running = false;
+            msg.textContent = "ゲームオーバー！ SCORE " + Math.floor(score / 6) + "　もう一度タップで再挑戦";
+            return;
+          }
+          raf = requestAnimationFrame(step);
+        }
+        function jump() {
+          if (!running) {
+            reset(); running = true; msg.textContent = "ジャンプでブロックを回避！";
+            cancelAnimationFrame(raf); raf = requestAnimationFrame(step);
+            return;
+          }
+          if (y >= ground) vy = -13.5;
+        }
+        function onKey(e) {
+          if (e.code === "Space" || e.key === "ArrowUp") { e.preventDefault(); jump(); }
+        }
+        canvas.addEventListener("pointerdown", jump);
+        document.addEventListener("keydown", onKey);
+        area.querySelector(".hg-runner-close").addEventListener("click", closeAll);
+        reset(); draw();
+        running = true;
+        raf = requestAnimationFrame(step);
+        canvas.focus();
+        cleanup = function () {
+          cancelAnimationFrame(raf);
+          document.removeEventListener("keydown", onKey);
+          area.remove();
+          open = false;
+          runnerStrip.classList.remove("hg-runner-open");
+          charBtn.focus();
+        };
+      }, 520);
+      // 道が伸びているあいだに閉じられた場合の後始末。
+      cleanup = function () {
+        clearTimeout(startTimer);
+        open = false;
+        runnerStrip.classList.remove("hg-runner-open");
+        charBtn.focus();
+      };
+    }
+    charBtn.addEventListener("click", startGame);
   }
 
   /* ---------- 2. Omikuji (ART MEMORY / Shino) ---------- */
@@ -417,5 +561,9 @@
     projection: openProjection,
     bubbles: openBubbles
   };
-  triggerButton.addEventListener("click", openers[game]);
+  if (runnerStrip) {
+    setupRunnerStrip();
+  } else if (triggerButton) {
+    triggerButton.addEventListener("click", openers[game]);
+  }
 })();
