@@ -23,7 +23,46 @@
     }
     .pm-page * { box-sizing: border-box; }
     .pm-wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-    .pm-hero { padding: clamp(56px, 9vw, 110px) 0 68px; }
+    .pm-hero { position: relative; padding: clamp(56px, 9vw, 110px) 0 68px; }
+    .pm-light-switch {
+      position: absolute; top: clamp(48px, 8vw, 96px); right: 0; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      margin: 0; padding: 4px; border: 0; background: transparent; cursor: pointer;
+      color: var(--pm-muted); font: inherit;
+    }
+    .pm-switch-plate {
+      position: relative; display: block; width: 46px; height: 72px;
+      border: 1px solid rgba(255,255,255,.35); border-radius: 9px;
+      background: linear-gradient(160deg, #f4f1e8, #cfc9ba);
+      box-shadow: 0 10px 24px rgba(0,0,0,.35), inset 0 1px 0 #fff;
+    }
+    .pm-switch-plate::before, .pm-switch-plate::after {
+      content: ""; position: absolute; left: 50%; width: 6px; height: 6px;
+      border-radius: 50%; background: #9b9587; transform: translateX(-50%);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.45);
+    }
+    .pm-switch-plate::before { top: 6px; }
+    .pm-switch-plate::after { bottom: 6px; }
+    .pm-switch-toggle {
+      position: absolute; left: 50%; top: 15px; width: 24px; height: 34px;
+      border-radius: 5px; transform: translateX(-50%);
+      background: linear-gradient(180deg, #fffdf6 0%, #e7e1d2 55%, #b9b2a1 100%);
+      box-shadow: 0 4px 7px rgba(0,0,0,.35), inset 0 -3px 4px rgba(0,0,0,.18);
+      transition: transform .16s ease, background .16s ease;
+    }
+    .pm-light-switch:hover .pm-switch-plate,
+    .pm-light-switch:focus-visible .pm-switch-plate { box-shadow: 0 0 0 3px rgba(114,231,242,.45), 0 10px 24px rgba(0,0,0,.35); }
+    .pm-light-switch.is-off .pm-switch-toggle {
+      transform: translateX(-50%) translateY(9px);
+      background: linear-gradient(180deg, #b9b2a1 0%, #e7e1d2 45%, #fffdf6 100%);
+    }
+    .pm-switch-label { font-size: .62rem; font-weight: 800; letter-spacing: .18em; }
+    @media(max-width:760px) {
+      .pm-light-switch { top: 42px; }
+      .pm-switch-plate { width: 40px; height: 64px; }
+      .pm-switch-toggle { width: 21px; height: 30px; }
+      .pm-hero h1 { padding-right: 58px; }
+    }
     .pm-eyebrow {
       display: inline-flex; align-items: center; gap: 10px;
       margin-bottom: 20px; color: var(--pm-cyan);
@@ -105,6 +144,10 @@
   </header>
 
   <header class="pm-hero pm-wrap">
+      <button type="button" class="pm-light-switch" data-light-switch aria-label="部屋の電気を消す" aria-pressed="false">
+        <span class="pm-switch-plate" aria-hidden="true"><span class="pm-switch-toggle"></span></span>
+        <span class="pm-switch-label" aria-hidden="true">LIGHT</span>
+      </button>
       <span class="pm-eyebrow">AI / VIDEO / COMMUNITY PROJECT</span>
       <h1>生成AIと<br><span>プロジェクションマッピング</span>による<br>地域連携展示</h1>
       <p class="pm-lead">
